@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java4Shell : la faille Java qui oblige le monde entier à se mettre à jour — CyberBalise</title>
+<meta name="description" content="Révélée le 17 novembre, la faille Java4Shell touche Java, au cœur des banques, des hôpitaux et des administrations. Ce qu’on sait, qui est concerné et quoi faire.">
+<link rel="canonical" href="https://cyberbalise.fr/actualites/java4shell-faille-java-correctifs/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C3E9B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CyberBalise">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Java4Shell : la faille Java qui oblige le monde entier à se mettre à jour">
+<meta property="og:description" content="Révélée le 17 novembre, la faille Java4Shell touche Java, au cœur des banques, des hôpitaux et des administrations. Ce qu’on sait, qui est concerné et quoi faire.">
+<meta property="og:url" content="https://cyberbalise.fr/actualites/java4shell-faille-java-correctifs/">
+<meta property="og:image" content="https://cyberbalise.fr/assets/img/actualite-java4shell-faille-java.jpg">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:section" content="Cybersécurité">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#EDF1F6; --paper:#FFFFFF; --ink:#132232; --muted:#4D6377; --line:#D7DFE8;
+  --navy:#0F2438; --navy2:#16344E; --orange:#E4572E; --orange-d:#C7451F; --orange-soft:#FBEAE3;
+  --teal:#0F6B76; --teal-d:#0B545C; --teal-soft:#E3F0F1; --ok:#2E7D4F;
+  --disp:'Archivo',system-ui,sans-serif; --body:'Source Serif 4',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.68;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;margin:0 0 .5em}
+h2{font-size:1.5rem;margin-top:2.2em;letter-spacing:-.01em}
+h3{font-size:1.15rem;margin-top:1.6em}
+p{margin:0 0 1em}
+a{color:var(--teal-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+a:hover{color:var(--orange-d)}
+code{font-family:var(--mono);font-size:.85em;background:#E6EBF1;padding:.1em .35em;border-radius:4px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono-label{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* pastilles audience */
+.chip{display:inline-flex;align-items:center;gap:.4em;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.28em .7em;border-radius:99px;white-space:nowrap}
+.chip::before{content:"";width:.55em;height:.55em;border-radius:50%}
+.chip.part{background:var(--teal-soft);color:var(--teal-d)}.chip.part::before{background:var(--teal)}
+.chip.pro{background:var(--orange-soft);color:var(--orange-d)}.chip.pro::before{background:var(--orange)}
+.chip.both{background:#E7EBF0;color:var(--muted)}.chip.both::before{background:linear-gradient(90deg,var(--teal) 50%,var(--orange) 50%)}
+
+/* header */
+.topbar{background:var(--navy);color:#C8D6E2;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:.45em 20px}
+.topbar a{color:#fff}
+header.site{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:1.22rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em;min-width:0}
+.logo svg{flex:none}
+.logo-text{display:flex;flex-direction:column;min-width:0}
+.logo-name{display:block}
+.brand{white-space:nowrap}
+.b-accent{color:var(--orange)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo-baseline{display:block;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:normal}
+footer.site .logo-baseline{display:none}
+nav.main{display:flex;gap:2px;margin-left:auto;align-items:stretch}
+.nav-item{position:relative}
+.nav-item>a{display:flex;align-items:center;gap:.45em;font-family:var(--disp);font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;padding:.55em .85em;border-radius:10px}
+.nav-item>a:hover,.nav-item:focus-within>a{background:var(--bg);color:var(--orange-d)}
+.nav-item>a::after{content:"▾";font-size:.7em;color:var(--muted)}
+.dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:340px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 34px rgba(15,36,56,.14);padding:12px;z-index:70}
+.nav-item:hover .dropdown,.nav-item:focus-within .dropdown,.nav-item.open .dropdown{display:block}
+.dropdown::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-item.open>a{background:var(--bg);color:var(--orange-d)}
+.dropdown a{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:.78em .85em;border-radius:10px;color:var(--ink);text-decoration:none}
+.dropdown a:hover{background:var(--bg);color:var(--orange-d)}
+.dropdown strong{display:block;font-family:var(--disp);font-size:.98rem;line-height:1.2}
+.dropdown small{display:block;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.35em}
+.btn-urgence{font-family:var(--disp);font-weight:700;font-size:.9rem;background:var(--orange);color:#fff;text-decoration:none;padding:.55em 1em;border-radius:8px;white-space:nowrap}
+.btn-urgence:hover{background:var(--orange-d);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:8px;padding:.5em .7em;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0}
+.mnav{display:none;position:fixed;inset:64px 0 0 0;background:var(--paper);z-index:49;padding:24px 20px 110px;overflow:auto}
+.mnav.open{display:block}
+.mnav-section{padding:.15em 0 1rem;border-bottom:1px solid var(--line)}
+.mnav-section+.mnav-section{margin-top:.35rem}
+.mnav-top{display:block;font-family:var(--disp);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;padding:.55em 0}
+.mnav-children{display:grid;gap:2px;padding-left:14px}
+.mnav-children a{display:block;font-family:var(--disp);font-weight:600;font-size:.98rem;color:var(--muted);text-decoration:none;padding:.45em 0;border-bottom:0}
+.mnav-children a:hover{color:var(--orange-d)}
+
+/* bouton urgence persistant */
+.urgence-float{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--orange);color:#fff;font-family:var(--disp);font-weight:700;text-decoration:none;padding:.75em 1.1em;border-radius:99px;box-shadow:0 6px 18px rgba(196,60,25,.35);display:flex;gap:.5em;align-items:center}
+.urgence-float:hover{background:var(--orange-d);color:#fff}
+
+/* hero home */
+.hero{background:var(--navy);color:#fff;padding:38px 0 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(228,87,46,.28),transparent);pointer-events:none;z-index:0}
+.hero>.wrap{position:relative;z-index:1}
+.hero .kicker{color:#F5A085}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.02em;max-width:none;margin:14px 0 16px}
+.hero h1 .line{display:block;white-space:nowrap}
+.hero p.sub{color:#B9C9D6;max-width:52ch;font-size:1.06rem}
+.searchbox{margin-top:28px;max-width:560px;position:relative}
+.searchbox input{width:100%;padding:.95em 1.1em;border-radius:10px;border:1.5px solid #2C4A64;background:#16344E;color:#fff;font-family:var(--disp);font-size:1rem}
+.searchbox input::placeholder{color:#7E96A9}
+.sresults{position:absolute;top:110%;left:0;right:0;background:var(--paper);border-radius:10px;box-shadow:0 12px 30px rgba(10,25,40,.25);overflow:hidden;display:none;z-index:10}
+.sresults a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:.7em 1em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.sresults a:hover{background:var(--bg)}
+.audience-toggle{display:inline-flex;background:#16344E;border-radius:12px;padding:5px;margin-top:26px;gap:4px;flex-wrap:wrap;max-width:100%}
+.audience-toggle button{font-family:var(--disp);font-weight:700;font-size:.9rem;border:0;background:transparent;color:#9DB2C4;padding:.6em 1.1em;border-radius:8px;cursor:pointer;flex:0 1 auto}
+.audience-toggle button.on{background:var(--orange);color:#fff}
+
+/* bandeau promo défilant */
+.marquee{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:.55em 0;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+.marquee a{color:#fff;font-weight:600}
+.mq-track{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections home */
+.hsec{padding:52px 0}
+.hsec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.hsec-head h2{margin:0;font-size:1.45rem}
+.hsec-head .kicker{margin-bottom:4px;display:block}
+.kicker{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d)}
+
+/* sliders */
+.slider-shell{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;scrollbar-width:none;-ms-overflow-style:none}
+.slider::-webkit-scrollbar{display:none}
+.slider>*{scroll-snap-align:start;flex:0 0 min(320px,78vw)}
+.slider-side{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;width:44px;height:44px;font-size:1.35rem;line-height:1;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 16px rgba(15,36,56,.08);z-index:2}
+.slider-side:hover{border-color:var(--orange);color:var(--orange-d);transform:translateY(-1px)}
+.slider-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.slider-dots button{width:8px;height:8px;border-radius:999px;border:0;background:#C9D3DE;padding:0;cursor:pointer;transition:transform .15s,background .15s}
+.slider-dots button.active{background:var(--orange);transform:scale(1.25)}
+@media (max-width:760px){
+  .slider-dots{display:flex}
+}
+
+/* cards */
+.acard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.acard:hover{box-shadow:0 10px 24px rgba(15,36,56,.10);transform:translateY(-2px)}
+.acard img.thumb{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block;margin:0 0 14px}
+.acard h3{font-size:1.02rem;margin:.55em 0 .3em}
+.acard p{color:var(--muted);font-size:.9rem;margin:0}
+.ccard{display:flex;flex-direction:column;min-height:210px}
+.ccard p{flex:1}
+.ccard .cmore,.ccard .soon{margin-top:14px;align-self:flex-start}
+.ccard .cmore{font-family:var(--disp);font-weight:700;font-size:.88rem;color:var(--orange-d)}
+.acard .cat{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.grid{display:grid;gap:18px}
+.grid.cards-2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid.cards-3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+/* encarts produit */
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pcard .top{display:flex;justify-content:space-between;align-items:center}
+.pcard h3{margin:.2em 0 0;font-size:1.05rem}
+.pcard .for{font-size:.86rem;color:var(--muted);margin:0}
+.pcard .price{font-family:var(--mono);font-size:.8rem;color:var(--teal-d);font-weight:600}
+.pcard .cta{margin-top:auto;display:inline-block;background:var(--navy);color:#fff;font-family:var(--disp);font-weight:700;text-decoration:none;padding:.6em 1em;border-radius:8px;text-align:center}
+.pcard .cta:hover{background:var(--orange-d)}
+.aff-note{font-size:.72rem;color:var(--muted);margin:0}
+
+/* CTA final */
+.cta-band{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:44px 40px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-band h2{margin:8px 0 6px;color:#fff}
+.cta-band p{color:#B9C9D6;margin:0;max-width:52ch}
+.cta-band .btn{background:var(--orange);color:#fff;text-decoration:none;font-family:var(--disp);font-weight:700;padding:.9em 1.5em;border-radius:10px;white-space:nowrap}
+.cta-band .btn:hover{background:var(--orange-d)}
+
+/* alerte du moment */
+.alert-card{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.alert-card .tag{background:var(--orange);color:#fff;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.4em .8em;border-radius:6px;flex:none}
+.alert-card p{margin:.3em 0 0;font-size:.95rem}
+.alert-card a{margin-left:auto;align-self:center;white-space:nowrap}
+
+/* footer */
+footer.site{background:var(--navy);color:#A9BDCC;margin-top:64px;padding:56px 0 44px;overflow:visible}
+footer.site a{color:#E4ECF2;text-decoration:none;display:inline-block;white-space:normal}
+footer.site a:hover{color:var(--orange)}
+.fgrid{display:grid;grid-template-columns:minmax(240px,1.6fr) repeat(4,minmax(120px,1fr));gap:32px;align-items:start;padding-bottom:10px}
+.fgrid h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#93AABB;margin:0 0 .9em}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid li{margin:.48em 0;font-size:.9rem;line-height:1.35}
+.fbottom{border-top:1px solid #24405A;margin-top:42px;padding-top:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#7E96A9;line-height:1.45}
+footer.site .wrap.fsimple{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;height:auto;min-height:0;padding-top:0;padding-bottom:0}
+footer.site .fsimple h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#93AABB;margin:0;line-height:1.4}
+footer.site .fsimple ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+footer.site .fsimple li{margin:0;font-size:.9rem;line-height:1.4}
+
+/* page article */
+.pagehead{background:var(--navy);color:#fff;padding:38px 0 40px}
+.pagehead .crumbs{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#8FA8BC}
+.pagehead .crumbs a{color:#C8D6E2;text-decoration:none}
+.pagehead h1{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:.45em 0 .35em;max-width:22ch}
+.pagehead .lead{color:#B9C9D6;max-width:60ch;margin:0}
+.pagehead .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pagehead .meta .date{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#8FA8BC;text-transform:uppercase}
+article.page{background:var(--paper);border:1px solid var(--line);border-radius:0 0 16px 16px;padding:36px clamp(20px,5vw,56px) 48px;max-width:980px;margin:0 auto}
+article.page h2{border-top:1px solid var(--line);padding-top:1.4em}
+article.page h2:first-of-type{border-top:0;padding-top:0}
+.see-also{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+
+/* fiches réflexes : signature */
+.steps{list-style:none;counter-reset:step;margin:2em 0;padding:0}
+.steps li{counter-increment:step;position:relative;padding:0 0 1.6em 64px;border-left:3px solid var(--orange);margin-left:22px}
+.steps li:last-child{padding-bottom:.2em}
+.steps li::before{content:"0" counter(step);position:absolute;left:-22px;top:-2px;transform:translateX(-100%);font-family:var(--mono);font-weight:600;font-size:.85rem;color:var(--orange-d);white-space:nowrap}
+.steps li::after{content:"";position:absolute;left:-9.5px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--orange)}
+.steps h3{font-size:1.08rem;margin:0 0 .35em}
+.steps p{margin:0;color:#33475A}
+.warn{background:var(--orange-soft);border:1px solid #F0C4B3;border-radius:10px;padding:14px 18px;margin:1.6em 0}
+.warn p{margin:0}
+.note{background:var(--teal-soft);border:1px solid #BFD9DC;border-radius:10px;padding:14px 18px;margin:1.6em 0}
+.note p{margin:0}
+.keypoints li{margin:.5em 0}
+.caption{font-size:.78rem;color:var(--muted)}
+
+/* tableaux */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+.tablewrap table{margin:0;min-width:520px}
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:.92rem}
+th{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--muted);border-bottom:2px solid var(--ink);padding:.6em .7em}
+td{border-bottom:1px solid var(--line);padding:.7em;vertical-align:top}
+tbody tr:hover{background:#F6F8FA}
+
+/* lexique */
+.lex{columns:2;column-gap:44px}
+.lex dt{font-family:var(--disp);font-weight:700;break-inside:avoid;margin-top:1.1em}
+.lex dd{margin:.2em 0 0;color:#33475A;font-size:.93rem}
+.lexletter{font-size:1.3rem;margin-top:1.4em}
+.lex dd a{white-space:nowrap}
+.lexnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.6em}
+.lexnav a{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:.25em .6em;text-decoration:none}
+
+/* hub "à paraître" */
+.soon{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:.3em .7em}
+
+@media (max-width:900px){
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .lex{columns:1}
+  .marquee{display:none}
+}
+@media (max-width:760px){
+  nav.main,.btn-urgence{display:none}
+  .site .wrap{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;justify-content:space-between}
+  .logo{font-size:1.02rem;gap:8px;max-width:calc(100% - 58px);line-height:1.05;align-items:center}
+  .logo svg{width:24px;height:24px;margin-top:0}
+  .logo-text{min-width:0;max-width:100%}
+  .logo-baseline{display:block;font-size:.49rem;letter-spacing:.03em;white-space:nowrap}
+  .burger{display:block;flex:none;margin-left:0}
+  .topbar{display:none}
+  .hero{padding:16px 0 42px}
+  .pagehead{padding:16px 0 32px}
+  .hero h1{font-size:clamp(1.5rem,7.3vw,2rem);max-width:none}
+  .hero p.sub{font-size:.98rem;max-width:100%}
+  .searchbox{margin-top:20px;max-width:100%}
+  .searchbox input{padding:.9em 1em;font-size:.96rem}
+  .audience-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;padding:6px}
+  .audience-toggle button{width:100%;text-align:center;padding:.72em .35em;font-size:.8rem;letter-spacing:-.01em}
+  .slider-shell{grid-template-columns:minmax(0,1fr);position:relative}
+  .slider{padding:4px 0 18px}
+  .slider>*{flex:0 0 100%}
+  .slider-side{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;font-size:1rem}
+  .slider-side[data-dir='-1']{left:-8px}
+  .slider-side[data-dir='1']{right:-8px}
+  .acard img.thumb{height:96px}
+  .cta-band{padding:30px 24px}
+  footer.site{padding:34px 0 26px}
+  .fgrid{grid-template-columns:1fr;gap:0}
+  .fgrid > div:first-child{display:none}
+  .fgrid > div:last-child{max-width:260px}
+  .fgrid li{margin:.42em 0}
+  .fbottom{display:none}
+  .urgence-float{right:12px;bottom:12px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .logo{font-size:.95rem}
+  .hero h1{font-size:1.42rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq-track{animation:none}
+  .acard{transition:none}
+}
+</style>
+<link rel="stylesheet" href="/assets/site-spacing.css?v=20261104-mobile">
+<link rel="stylesheet" href="/assets/home-refresh.css?v=20261028-adguard-vpn">
+<link rel="stylesheet" href="/assets/cookie-consent.css">
+<link rel="stylesheet" href="/assets/actualites.css?v=20261104-mobile">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Java4Shell : la faille Java qui a mis hôpitaux, ministères et entreprises en mode « course contre la montre »","description":"Révélée le 17 novembre, la faille Java4Shell touche Java, au cœur des banques, des hôpitaux et des administrations. Ce qu’on sait, qui est concerné et quoi faire.","datePublished":"2026-12-01","dateModified":"2026-12-01","inLanguage":"fr-FR","author":{"@type":"Organization","name":"CyberBalise","url":"https://cyberbalise.fr/a-propos/"},"publisher":{"@type":"Organization","name":"CyberBalise","url":"https://cyberbalise.fr/"},"mainEntityOfPage":"https://cyberbalise.fr/actualites/java4shell-faille-java-correctifs/","image":"https://cyberbalise.fr/assets/img/actualite-java4shell-faille-java.jpg","articleSection":"Cybersécurité"}
+</script>
+<link rel="stylesheet" href="/assets/site-footer.css?v=20261117">
+</head>
+<body class="news-page">
+<header class="site"><div class="wrap">
+  <a class="logo" href="/" aria-label="CyberBalise"><span class="logo-text"><img class="logo-img" src="/assets/img/logo-cyberbalise-header.png?v=20261103" width="760" height="125" alt="CyberBalise" decoding="async"><span class="logo-baseline">Actualités, Guides, Comparatifs</span></span></a>
+  <!-- CB-MENU:DEBUT --><nav class="main" aria-label="Navigation principale"><div class="nav-item"><a href="/actualites/">Actualit&#xE9;s</a></div><div class="nav-item"><a href="/guides/">Guides</a><div class="dropdown"><a href="/particuliers/"><div><strong>Particuliers</strong></div></a><a href="/pro/"><div><strong>Professionnels</strong></div></a></div></div><div class="nav-item"><a href="/offres/">Comparatifs</a><div class="dropdown"><a href="/offres/vpn/"><div><strong>Comparatif VPN</strong></div></a><a href="/offres/antivirus/"><div><strong>Comparatif Antivirus</strong></div></a><a href="/offres/gestionnaires-mots-de-passe/"><div><strong>Comparatif gestionnaires de mots de passe</strong></div></a><a href="/offres/sauvegardes-cloud/"><div><strong>Comparatif sauvegardes cloud</strong></div></a></div></div><div class="nav-item"><a href="/outils/">Ressources</a><div class="dropdown"><a href="/outils/quiz-niveau-cyber/"><div><strong>Quiz : votre niveau cyber</strong></div></a><a href="/outils/checklist-personnalisee/"><div><strong>Checklist personnalisée</strong></div></a><a href="/outils/verificateur-mot-de-passe/"><div><strong>Vérificateur de mot de passe</strong></div></a><a href="/outils/detecteur-arnaque/"><div><strong>Détecteur d'arnaque</strong></div></a><a href="https://fuites.cyberbalise.fr/"><div><strong>Vérifier mes fuites de données</strong></div></a><a href="/outils/indice-usurpabilite/"><div><strong>Indice d'usurpabilité</strong></div></a><a href="/lexique/"><div><strong>Lexique cyber</strong></div></a></div></div></nav><!-- CB-MENU:FIN --><a class="hdr-fb" href="https://www.facebook.com/cyberbalise" target="_blank" rel="noopener noreferrer" aria-label="Suivre CyberBalise sur Facebook (nouvel onglet)" title="Suivez CyberBalise sur Facebook"><img src="/assets/img/social-facebook.svg?v=20261026-logos" width="28" height="28" alt="" decoding="async"></a><a class="hdr-fb hdr-li" href="https://www.linkedin.com/company/cyberbalise/" target="_blank" rel="noopener noreferrer" aria-label="Suivre CyberBalise sur LinkedIn (nouvel onglet)" title="Suivez CyberBalise sur LinkedIn"><img src="/assets/img/social-linkedin.svg?v=20261026-logos" width="28" height="28" alt="" decoding="async"></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<!-- CB-MNAV:DEBUT --><div class="mnav"><div class="mnav-section"><a class="mnav-top" href="/actualites/">Actualit&#xE9;s</a><div class="mnav-children"></div></div><div class="mnav-section"><a class="mnav-top" href="/guides/">Guides</a><div class="mnav-children"><a href="/particuliers/">Particuliers</a><a href="/pro/">Professionnels</a></div></div><div class="mnav-section"><a class="mnav-top" href="/offres/">Comparatifs</a><div class="mnav-children"><a href="/offres/vpn/">Comparatif VPN</a><a href="/offres/antivirus/">Comparatif Antivirus</a><a href="/offres/gestionnaires-mots-de-passe/">Comparatif gestionnaires de mots de passe</a><a href="/offres/sauvegardes-cloud/">Comparatif sauvegardes cloud</a></div></div><div class="mnav-section"><a class="mnav-top" href="/outils/">Ressources</a><div class="mnav-children"><a href="/outils/quiz-niveau-cyber/">Quiz : votre niveau cyber</a><a href="/outils/checklist-personnalisee/">Checklist personnalisée</a><a href="/outils/verificateur-mot-de-passe/">Vérificateur de mot de passe</a><a href="/outils/detecteur-arnaque/">Détecteur d'arnaque</a><a href="https://fuites.cyberbalise.fr/">Vérifier mes fuites de données</a><a href="/outils/indice-usurpabilite/">Indice d'usurpabilité</a><a href="/lexique/">Lexique cyber</a></div></div></div><!-- CB-MNAV:FIN -->
+</header>
+<main>
+  <section class="pagehead news-hero">
+    <div class="wrap">
+      <div class="crumbs"><a href="/">Accueil</a> / <a href="/actualites/">Actualités</a> / Cybersécurité</div>
+      <div class="news-intro">
+        <div>
+          <span class="news-eyebrow">Cybersécurité · Décryptage</span>
+          <h1>Java4Shell : la faille Java qui a mis hôpitaux, ministères et entreprises en mode « course contre la montre »</h1>
+          <p class="news-deck">Révélée le 17 novembre, la faille baptisée « Java4Shell » touche Java, l’un des langages de programmation les plus utilisés au monde : banques, télécoms, hôpitaux, administrations. Elle peut faire planter des systèmes ou servir à voler des données. Depuis, les équipes informatiques du monde entier se battent pour appliquer les correctifs avant que les pirates n’en tirent parti. Voici ce qu’on sait, expliqué sans jargon.</p>
+          <div class="news-meta"><span>Par CyberBalise</span><time datetime="2026-12-01">1er décembre 2026</time></div>
+        </div>
+        <figure class="news-visual">
+          <img src="/assets/img/actualite-java4shell-faille-java.jpg" width="1200" height="800" decoding="async" alt="Un ordinateur portable affichant du code et un triangle d’alerte rouge, dans l’allée d’une salle de serveurs.">
+          <figcaption>Illustration générée par intelligence artificielle.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <div class="wrap news-layout">
+    <article class="page">
+      <!-- CB-CONTENU:DEBUT -->
+      <div class="news-definition"><p><strong>L’essentiel</strong>Java4Shell (CVE-2026-114938, note de gravité 9,2 sur 10) permet à un attaquant de faire planter un programme Java, de lire sa mémoire ou d’y exécuter du code à distance. Le correctif est disponible depuis le 17 novembre : seuls les systèmes mis à jour sont protégés.</p></div>
+
+      <h2 id="php-java">Deux failles majeures en un mois : PHP, puis Java</h2>
+      <p>En octobre, une faille critique du langage PHP, qui fait tourner environ 70 % des sites web, avait déjà forcé la mise en maintenance de nombreux sites publics français : Météo-France, impôts, préfectures, ministères. Un mois plus tard, le scénario se répète avec Java, troisième langage le plus utilisé au monde et présent dans des secteurs ultra-sensibles : télécommunications, aviation, banques, 90 % des entreprises du classement Fortune 500, et même des systèmes de sécurité nationale.</p>
+      <p>Le point commun entre ces deux découvertes est presque plus troublant que les failles elles-mêmes : elles ont été trouvées <strong>avec l’aide d’une intelligence artificielle</strong>. L’entreprise technologique Calif a utilisé les modèles d’OpenAI (GPT-5.6 Sol pour PHP, puis GPT-6 Cyber pour Java). Pour Java4Shell, la faille a été identifiée <strong>en moins d’une heure</strong>, et un premier code d’exploitation était prêt <strong>deux heures plus tard</strong>, pour moins de 200 dollars de calcul.</p>
+      <p>La faille n’était pourtant pas totalement inconnue. Selon Calif, un développeur l’avait rencontrée et signalée publiquement dès juin, et un correctif avait été proposé en septembre sans jamais être intégré. C’est la démonstration de son exploitation qui a déclenché sa correction.</p>
+
+      <h2 id="faille">Java4Shell, c’est quoi exactement ?</h2>
+      <p>La faille se cache dans le <strong>décodeur Base64</strong> de Java, un composant qui convertit des données binaires en texte lisible (et inversement). Il sert partout : connexions, envois de fichiers, messages entre serveurs. Quand ce composant reçoit une séquence précise, 64 caractères « A » suivis du signe « = », il écrase une zone de la mémoire de l’ordinateur. Le programme continue de s’exécuter, mais de façon erronée : en pratique, il plante généralement.</p>
+      <p>Concrètement, cette vulnérabilité peut permettre à un attaquant de :</p>
+      <ul>
+        <li><strong>faire planter des systèmes</strong> à distance (attaque par déni de service) ;</li>
+        <li><strong>exécuter du code à distance</strong> sur les machines vulnérables ;</li>
+        <li><strong>voler des données sensibles</strong> présentes en mémoire.</li>
+      </ul>
+      <p>Ce qui surprend les spécialistes, c’est l’endroit précis de la faille. Java a justement été conçu pour éviter ce type de problème : il gère la mémoire à la place du développeur, ce qui le protège normalement de la « corruption de mémoire », la vulnérabilité la plus courante d’Internet. Mais une partie de Java est elle-même écrite dans des langages de bas niveau, C, C++ et, ici, assembleur, dont la gestion de la mémoire est connue pour être risquée. La <a href="https://media.defense.gov/2022/Nov/10/2003112742/-1/-1/0/CSI_SOFTWARE_MEMORY_SAFETY.PDF">NSA alertait déjà sur ce danger en 2022</a>, et en février 2024, le <a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/02/Final-ONCD-Technical-Report.pdf">Bureau du directeur national de la cybersécurité de la Maison-Blanche</a> appelait les développeurs à se tourner vers des langages plus sûrs.</p>
+      <h3>Qui est concerné ?</h3>
+      <p>Tout Java n’est pas vulnérable. D’après Calif, la faille touche <strong>OpenJDK à partir de la version 17.0.6</strong> et les distributions qui en dérivent : Oracle Java SE, Amazon Corretto, Eclipse Temurin, Microsoft Build of OpenJDK, Red Hat, Azul Zulu, etc. Elle n’est exploitable que sur des <strong>processeurs x86-64 récents</strong> dotés d’instructions spécialisées (AVX-512 VBMI) : Intel Xeon à partir de la génération Ice Lake, AMD Ryzen et EPYC à partir de Zen 4. Les processeurs ARM ne sont pas concernés.</p>
+
+      <h2 id="impact">Pourquoi c’est grave : Keycloak, les hôpitaux et les administrations</h2>
+      <p>La faille a notamment permis à Calif de s’introduire dans <strong>Keycloak</strong>, un système d’authentification utilisé par des milliers d’entreprises et d’organisations, dont HP, la Nasa, le Cern ou encore UnitedHealthcare. Autrement dit : la porte d’entrée de connexion de très nombreux services. Calif indique avoir aussi pris le contrôle, sans identifiant, de logiciels très répandus en entreprise comme Jira, Confluence ou Jenkins, dans leur configuration par défaut.</p>
+      <p>Le secteur de la santé, déjà cible privilégiée des rançongiciels, s’est mis en alerte, surtout aux États-Unis. « Les équipes de cybersécurité des hôpitaux à travers le pays utilisent des outils sophistiqués pour analyser activement l’ensemble de leurs réseaux internes, de leurs dispositifs médicaux et de leurs programmes exposés à internet, à la recherche de la vulnérabilité Java identifiée, et pour appliquer les correctifs dès que possible », a résumé John Riggi, conseiller cybersécurité de l’Association américaine des hôpitaux, au <em>New York Times</em>. Java est d’autant plus présent dans les hôpitaux qu’Oracle, propriétaire du langage, a racheté en 2021 Cerner, l’un des principaux fournisseurs de dossiers médicaux électroniques.</p>
+      <p>En France, plusieurs sites institutionnels (ministère de la Justice, impôts, Assurance maladie) ont été mis hors ligne le 19 novembre, le temps d’appliquer des correctifs, dont celui de cette vulnérabilité. « Ne vous étonnez pas si beaucoup de sites sont en maintenance aujourd’hui : ce n’est ni une attaque, ni la sortie de <em>GTA VI</em>, mais le déploiement de correctifs urgents », a prévenu Vincent Strubel, directeur de l’Anssi, sur LinkedIn.</p>
+
+      <h2 id="retenir">Ce qu’il faut retenir (et faire)</h2>
+      <ol>
+        <li><strong>Le problème n’est pas réglé tant que les correctifs ne sont pas appliqués.</strong> OpenJDK et Oracle ont publié le correctif le 17 novembre. Chaque jour de retard laisse une fenêtre aux attaquants, qui peuvent eux aussi s’aider de l’IA pour exploiter la faille à grande échelle.</li>
+        <li><strong>Si vous gérez des serveurs ou des applications Java</strong> : vérifiez la version utilisée, appliquez le correctif de votre distribution et redémarrez les services. Soyez particulièrement attentif aux systèmes d’authentification de type Keycloak et aux services exposés sur Internet. En attendant, Calif indique que le composant vulnérable peut être désactivé au démarrage de Java (option <code>-XX:-UseBASE64Intrinsics</code>).</li>
+        <li><strong>Pour les particuliers, pas de panique</strong> : la faille vise surtout les serveurs. Mais un programme Java installé sur un ordinateur récent peut aussi être compromis s’il se connecte à un serveur piégé. Si Java est installé sur votre ordinateur, pour un jeu ou un logiciel, mettez-le à jour, ou désinstallez-le si vous ne vous en servez plus. Et plus largement, <a href="/particuliers/appareils/mises-a-jour-et-patchs/">maintenez tous vos logiciels à jour</a>.</li>
+        <li><strong>Le vrai signal de fond : l’IA change la donne des deux côtés.</strong> Elle trouve les failles en quelques heures, ce qui accélère les découvertes, et tout autant l’exploitation potentielle. Le rythme des mises à jour de sécurité n’est plus négociable.</li>
+      </ol>
+
+      <section class="news-source" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href="https://calif.io/java4shell">Calif : page technique de Java4Shell</a>, 17 novembre 2026, mise à jour le 19 novembre.</li>
+          <li><a href="https://www.bfmtv.com/tech/cybersecurite/une-course-contre-la-montre-pour-appliquer-les-correctifs-des-que-possible-des-hopitaux-aux-institutions-en-passant-par-les-entreprises-la-faille-java-menace-des-milliers-de-systemes-essentiels_AN-202611210139.html">BFMTV : la faille Java menace des milliers de systèmes essentiels</a>, 21 novembre 2026.</li>
+          <li><a href="https://www.nytimes.com/2026/11/17/us/politics/ai-security-bug-java.html">The New York Times : la faille Java découverte par l’IA</a>, 17 novembre 2026.</li>
+          <li><a href="https://www.nytimes.com/2026/11/18/business/hospitals-java-artificial-intelligence.html">The New York Times : les hôpitaux face à la faille Java</a>, 18 novembre 2026.</li>
+          <li><a href="https://openjdk.org/groups/vulnerability/advisories/2026-11-17">OpenJDK : bulletin de sécurité du 17 novembre 2026</a> et <a href="https://www.oracle.com/security-alerts/cspunov2026.html">correctif d’Oracle</a>.</li>
+          <li><a href="https://media.defense.gov/2022/Nov/10/2003112742/-1/-1/0/CSI_SOFTWARE_MEMORY_SAFETY.PDF">NSA : sécurité de la mémoire des logiciels</a>, novembre 2022.</li>
+          <li><a href="https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/02/Final-ONCD-Technical-Report.pdf">Maison-Blanche (ONCD) : rapport sur les langages sûrs pour la mémoire</a>, février 2024.</li>
+          <li><a href="https://fr.linkedin.com/posts/vincent-strubel-7b7056200_entre-cette-alerte-celle-relative-%C3%A0-java-activity-7529134100977291266-oqdN">Vincent Strubel (Anssi) sur LinkedIn</a>, 19 novembre 2026.</li>
+        </ul>
+      </section>
+      <!-- CB-CONTENU:FIN -->
+    </article>
+    <aside class="news-sidebar" aria-label="Sommaire et guides complémentaires">
+      <nav aria-labelledby="sommaire">
+        <h2 id="sommaire">Sommaire</h2>
+        <ol>
+          <li><a href="#php-java">PHP, puis Java</a></li>
+          <li><a href="#faille">La faille expliquée</a></li>
+          <li><a href="#impact">Pourquoi c’est grave</a></li>
+          <li><a href="#retenir">Ce qu’il faut faire</a></li>
+        </ol>
+      </nav>
+      <section aria-labelledby="guides">
+        <h2 id="guides">À lire aussi</h2>
+        <a class="news-side-link" href="/particuliers/appareils/mises-a-jour-et-patchs/">Mises à jour et correctifs : pourquoi ne pas attendre</a>
+        <a class="news-side-link" href="/pro/menaces/chaine-dapprovisionnement/">Les attaques par la chaîne d’approvisionnement</a>
+        <a class="news-side-link" href="/pro/incident-cyber-tpe-kit-de-crise/">Le kit de crise cyber pour les TPE</a>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="site"><div class="wrap fsimple">
+  <h4>Copyright <span class="brand"><span class="sr-only">CyberBalise</span><span aria-hidden="true">CYBER<span class="b-accent">BALISE</span></span></span> 2026</h4>
+  <ul><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="/lexique/">Lexique cyber</a></li><li><a href="/transparence-affiliation/">Notre modèle</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul>
+</div></footer>
+<script>
+const burger=document.querySelector('.burger'),mnav=document.querySelector('.mnav');
+if(burger)burger.addEventListener('click',()=>{const o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+/* Menu déroulant : au toucher (tablette) ou au clic, le 1er appui ouvre le sous-menu au lieu de quitter la page */
+const navItems=document.querySelectorAll('nav.main .nav-item');
+const touch=window.matchMedia('(hover: none)');
+navItems.forEach(it=>{const a=it.querySelector(':scope>a');if(!a||!it.querySelector('.dropdown'))return;
+  a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');
+  a.addEventListener('click',e=>{if(!touch.matches&&e.detail!==0)return;if(it.classList.contains('open'))return;
+    e.preventDefault();navItems.forEach(x=>{x.classList.remove('open');const l=x.querySelector(':scope>a');if(l)l.setAttribute('aria-expanded','false')});
+    it.classList.add('open');a.setAttribute('aria-expanded','true')});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('nav.main'))navItems.forEach(x=>{x.classList.remove('open');const l=x.querySelector(':scope>a');if(l)l.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')navItems.forEach(x=>x.classList.remove('open'))});
+</script>
+<script src="/assets/cookie-consent.js"></script>
+</body>
+</html>
