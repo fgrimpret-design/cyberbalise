@@ -1,8 +1,8 @@
 ---
-description: Partager un article de la rubrique Actualités sur la Page Facebook de CyberBalise
-agent: agent
+name: partager-facebook
+description: "Partager un article de la rubrique Actualités sur la Page Facebook de CyberBalise"
+disable-model-invocation: true
 ---
-
 Partage sur la Page Facebook de CyberBalise l'article suivant : ${input:article:slug, chemin ou URL de l'article}
 
 Procédure à suivre, dans l'ordre :
