@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Est-ce que la Russie influence vraiment la politique française ? — CyberBalise</title>
+<meta name="description" content="Ingérences numériques et présidentielle 2027 : attribution, faux médias, piratages, réseaux de diffusion et réflexes pour vérifier une information.">
+<link rel="canonical" href="https://cyberbalise.fr/actualites/ingerence-russe-presidentielle-2027/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0C3E9B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="CyberBalise">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Est-ce que la Russie influence vraiment la politique française ?">
+<meta property="og:description" content="Ingérences numériques et présidentielle 2027 : attribution, faux médias, piratages, réseaux de diffusion et réflexes pour vérifier une information.">
+<meta property="og:url" content="https://cyberbalise.fr/actualites/ingerence-russe-presidentielle-2027/">
+<meta property="og:image" content="https://cyberbalise.fr/assets/img/dossier-ingerence-russie-election.jpg">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:section" content="Dossier spécial">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#EDF1F6; --paper:#FFFFFF; --ink:#132232; --muted:#4D6377; --line:#D7DFE8;
+  --navy:#0F2438; --navy2:#16344E; --orange:#E4572E; --orange-d:#C7451F; --orange-soft:#FBEAE3;
+  --teal:#0F6B76; --teal-d:#0B545C; --teal-soft:#E3F0F1; --ok:#2E7D4F;
+  --disp:'Archivo',system-ui,sans-serif; --body:'Source Serif 4',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.68;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);line-height:1.15;margin:0 0 .5em}
+h2{font-size:1.5rem;margin-top:2.2em;letter-spacing:-.01em}
+h3{font-size:1.15rem;margin-top:1.6em}
+p{margin:0 0 1em}
+a{color:var(--teal-d);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:2px}
+a:hover{color:var(--orange-d)}
+code{font-family:var(--mono);font-size:.85em;background:#E6EBF1;padding:.1em .35em;border-radius:4px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.mono-label{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+
+/* pastilles audience */
+.chip{display:inline-flex;align-items:center;gap:.4em;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.28em .7em;border-radius:99px;white-space:nowrap}
+.chip::before{content:"";width:.55em;height:.55em;border-radius:50%}
+.chip.part{background:var(--teal-soft);color:var(--teal-d)}.chip.part::before{background:var(--teal)}
+.chip.pro{background:var(--orange-soft);color:var(--orange-d)}.chip.pro::before{background:var(--orange)}
+.chip.both{background:#E7EBF0;color:var(--muted)}.chip.both::before{background:linear-gradient(90deg,var(--teal) 50%,var(--orange) 50%)}
+
+/* header */
+.topbar{background:var(--navy);color:#C8D6E2;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:.45em 20px}
+.topbar a{color:#fff}
+header.site{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-size:1.22rem;color:var(--ink);text-decoration:none;letter-spacing:-.02em;min-width:0}
+.logo svg{flex:none}
+.logo-text{display:flex;flex-direction:column;min-width:0}
+.logo-name{display:block}
+.brand{white-space:nowrap}
+.b-accent{color:var(--orange)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.logo-baseline{display:block;font-family:var(--mono);font-size:.58rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:normal}
+footer.site .logo-baseline{display:none}
+nav.main{display:flex;gap:2px;margin-left:auto;align-items:stretch}
+.nav-item{position:relative}
+.nav-item>a{display:flex;align-items:center;gap:.45em;font-family:var(--disp);font-weight:700;font-size:.92rem;color:var(--ink);text-decoration:none;padding:.55em .85em;border-radius:10px}
+.nav-item>a:hover,.nav-item:focus-within>a{background:var(--bg);color:var(--orange-d)}
+.nav-item>a::after{content:"▾";font-size:.7em;color:var(--muted)}
+.dropdown{display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:340px;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 34px rgba(15,36,56,.14);padding:12px;z-index:70}
+.nav-item:hover .dropdown,.nav-item:focus-within .dropdown,.nav-item.open .dropdown{display:block}
+.dropdown::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nav-item.open>a{background:var(--bg);color:var(--orange-d)}
+.dropdown a{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:.78em .85em;border-radius:10px;color:var(--ink);text-decoration:none}
+.dropdown a:hover{background:var(--bg);color:var(--orange-d)}
+.dropdown strong{display:block;font-family:var(--disp);font-size:.98rem;line-height:1.2}
+.dropdown small{display:block;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.35em}
+.btn-urgence{font-family:var(--disp);font-weight:700;font-size:.9rem;background:var(--orange);color:#fff;text-decoration:none;padding:.55em 1em;border-radius:8px;white-space:nowrap}
+.btn-urgence:hover{background:var(--orange-d);color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1.5px solid var(--line);border-radius:8px;padding:.5em .7em;cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0}
+.mnav{display:none;position:fixed;inset:64px 0 0 0;background:var(--paper);z-index:49;padding:24px 20px 110px;overflow:auto}
+.mnav.open{display:block}
+.mnav-section{padding:.15em 0 1rem;border-bottom:1px solid var(--line)}
+.mnav-section+.mnav-section{margin-top:.35rem}
+.mnav-top{display:block;font-family:var(--disp);font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;padding:.55em 0}
+.mnav-children{display:grid;gap:2px;padding-left:14px}
+.mnav-children a{display:block;font-family:var(--disp);font-weight:600;font-size:.98rem;color:var(--muted);text-decoration:none;padding:.45em 0;border-bottom:0}
+.mnav-children a:hover{color:var(--orange-d)}
+
+/* bouton urgence persistant */
+.urgence-float{position:fixed;right:16px;bottom:16px;z-index:60;background:var(--orange);color:#fff;font-family:var(--disp);font-weight:700;text-decoration:none;padding:.75em 1.1em;border-radius:99px;box-shadow:0 6px 18px rgba(196,60,25,.35);display:flex;gap:.5em;align-items:center}
+.urgence-float:hover{background:var(--orange-d);color:#fff}
+
+/* hero home */
+.hero{background:var(--navy);color:#fff;padding:38px 0 72px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(228,87,46,.28),transparent);pointer-events:none;z-index:0}
+.hero>.wrap{position:relative;z-index:1}
+.hero .kicker{color:#F5A085}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);font-weight:800;letter-spacing:-.02em;max-width:none;margin:14px 0 16px}
+.hero h1 .line{display:block;white-space:nowrap}
+.hero p.sub{color:#B9C9D6;max-width:52ch;font-size:1.06rem}
+.searchbox{margin-top:28px;max-width:560px;position:relative}
+.searchbox input{width:100%;padding:.95em 1.1em;border-radius:10px;border:1.5px solid #2C4A64;background:#16344E;color:#fff;font-family:var(--disp);font-size:1rem}
+.searchbox input::placeholder{color:#7E96A9}
+.sresults{position:absolute;top:110%;left:0;right:0;background:var(--paper);border-radius:10px;box-shadow:0 12px 30px rgba(10,25,40,.25);overflow:hidden;display:none;z-index:10}
+.sresults a{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:.7em 1em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.sresults a:hover{background:var(--bg)}
+.audience-toggle{display:inline-flex;background:#16344E;border-radius:12px;padding:5px;margin-top:26px;gap:4px;flex-wrap:wrap;max-width:100%}
+.audience-toggle button{font-family:var(--disp);font-weight:700;font-size:.9rem;border:0;background:transparent;color:#9DB2C4;padding:.6em 1.1em;border-radius:8px;cursor:pointer;flex:0 1 auto}
+.audience-toggle button.on{background:var(--orange);color:#fff}
+
+/* bandeau promo défilant */
+.marquee{background:var(--orange);color:#fff;overflow:hidden;white-space:nowrap;padding:.55em 0;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em}
+.marquee a{color:#fff;font-weight:600}
+.mq-track{display:inline-block;animation:mq 28s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* sections home */
+.hsec{padding:52px 0}
+.hsec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.hsec-head h2{margin:0;font-size:1.45rem}
+.hsec-head .kicker{margin-bottom:4px;display:block}
+.kicker{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-d)}
+
+/* sliders */
+.slider-shell{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.slider{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 18px;scrollbar-width:none;-ms-overflow-style:none}
+.slider::-webkit-scrollbar{display:none}
+.slider>*{scroll-snap-align:start;flex:0 0 min(320px,78vw)}
+.slider-side{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;width:44px;height:44px;font-size:1.35rem;line-height:1;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 6px 16px rgba(15,36,56,.08);z-index:2}
+.slider-side:hover{border-color:var(--orange);color:var(--orange-d);transform:translateY(-1px)}
+.slider-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.slider-dots button{width:8px;height:8px;border-radius:999px;border:0;background:#C9D3DE;padding:0;cursor:pointer;transition:transform .15s,background .15s}
+.slider-dots button.active{background:var(--orange);transform:scale(1.25)}
+@media (max-width:760px){
+  .slider-dots{display:flex}
+}
+
+/* cards */
+.acard{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.acard:hover{box-shadow:0 10px 24px rgba(15,36,56,.10);transform:translateY(-2px)}
+.acard img.thumb{width:100%;height:120px;object-fit:cover;border-radius:10px;display:block;margin:0 0 14px}
+.acard h3{font-size:1.02rem;margin:.55em 0 .3em}
+.acard p{color:var(--muted);font-size:.9rem;margin:0}
+.ccard{display:flex;flex-direction:column;min-height:210px}
+.ccard p{flex:1}
+.ccard .cmore,.ccard .soon{margin-top:14px;align-self:flex-start}
+.ccard .cmore{font-family:var(--disp);font-weight:700;font-size:.88rem;color:var(--orange-d)}
+.acard .cat{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.grid{display:grid;gap:18px}
+.grid.cards-2{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.grid.cards-3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+
+/* encarts produit */
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pcard .top{display:flex;justify-content:space-between;align-items:center}
+.pcard h3{margin:.2em 0 0;font-size:1.05rem}
+.pcard .for{font-size:.86rem;color:var(--muted);margin:0}
+.pcard .price{font-family:var(--mono);font-size:.8rem;color:var(--teal-d);font-weight:600}
+.pcard .cta{margin-top:auto;display:inline-block;background:var(--navy);color:#fff;font-family:var(--disp);font-weight:700;text-decoration:none;padding:.6em 1em;border-radius:8px;text-align:center}
+.pcard .cta:hover{background:var(--orange-d)}
+.aff-note{font-size:.72rem;color:var(--muted);margin:0}
+
+/* CTA final */
+.cta-band{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:20px;padding:44px 40px;display:flex;gap:28px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta-band h2{margin:8px 0 6px;color:#fff}
+.cta-band p{color:#B9C9D6;margin:0;max-width:52ch}
+.cta-band .btn{background:var(--orange);color:#fff;text-decoration:none;font-family:var(--disp);font-weight:700;padding:.9em 1.5em;border-radius:10px;white-space:nowrap}
+.cta-band .btn:hover{background:var(--orange-d)}
+
+/* alerte du moment */
+.alert-card{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:12px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.alert-card .tag{background:var(--orange);color:#fff;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.4em .8em;border-radius:6px;flex:none}
+.alert-card p{margin:.3em 0 0;font-size:.95rem}
+.alert-card a{margin-left:auto;align-self:center;white-space:nowrap}
+
+/* footer */
+footer.site{background:var(--navy);color:#A9BDCC;margin-top:64px;padding:56px 0 44px;overflow:visible}
+footer.site a{color:#E4ECF2;text-decoration:none;display:inline-block;white-space:normal}
+footer.site a:hover{color:var(--orange)}
+.fgrid{display:grid;grid-template-columns:minmax(240px,1.6fr) repeat(4,minmax(120px,1fr));gap:32px;align-items:start;padding-bottom:10px}
+.fgrid h4{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#93AABB;margin:0 0 .9em}
+.fgrid ul{list-style:none;margin:0;padding:0}
+.fgrid li{margin:.48em 0;font-size:.9rem;line-height:1.35}
+.fbottom{border-top:1px solid #24405A;margin-top:42px;padding-top:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;font-size:.8rem;color:#7E96A9;line-height:1.45}
+footer.site .wrap.fsimple{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px;height:auto;min-height:0;padding-top:0;padding-bottom:0}
+footer.site .fsimple h4{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#93AABB;margin:0;line-height:1.4}
+footer.site .fsimple ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+footer.site .fsimple li{margin:0;font-size:.9rem;line-height:1.4}
+
+/* page article */
+.pagehead{background:var(--navy);color:#fff;padding:38px 0 40px}
+.pagehead .crumbs{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#8FA8BC}
+.pagehead .crumbs a{color:#C8D6E2;text-decoration:none}
+.pagehead h1{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:.45em 0 .35em;max-width:22ch}
+.pagehead .lead{color:#B9C9D6;max-width:60ch;margin:0}
+.pagehead .meta{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pagehead .meta .date{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#8FA8BC;text-transform:uppercase}
+article.page{background:var(--paper);border:1px solid var(--line);border-radius:0 0 16px 16px;padding:36px clamp(20px,5vw,56px) 48px;max-width:980px;margin:0 auto}
+article.page h2{border-top:1px solid var(--line);padding-top:1.4em}
+article.page h2:first-of-type{border-top:0;padding-top:0}
+.see-also{margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+
+/* fiches réflexes : signature */
+.steps{list-style:none;counter-reset:step;margin:2em 0;padding:0}
+.steps li{counter-increment:step;position:relative;padding:0 0 1.6em 64px;border-left:3px solid var(--orange);margin-left:22px}
+.steps li:last-child{padding-bottom:.2em}
+.steps li::before{content:"0" counter(step);position:absolute;left:-22px;top:-2px;transform:translateX(-100%);font-family:var(--mono);font-weight:600;font-size:.85rem;color:var(--orange-d);white-space:nowrap}
+.steps li::after{content:"";position:absolute;left:-9.5px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--orange)}
+.steps h3{font-size:1.08rem;margin:0 0 .35em}
+.steps p{margin:0;color:#33475A}
+.warn{background:var(--orange-soft);border:1px solid #F0C4B3;border-radius:10px;padding:14px 18px;margin:1.6em 0}
+.warn p{margin:0}
+.note{background:var(--teal-soft);border:1px solid #BFD9DC;border-radius:10px;padding:14px 18px;margin:1.6em 0}
+.note p{margin:0}
+.keypoints li{margin:.5em 0}
+.caption{font-size:.78rem;color:var(--muted)}
+
+/* tableaux */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.4em 0}
+.tablewrap table{margin:0;min-width:520px}
+table{width:100%;border-collapse:collapse;margin:1.4em 0;font-size:.92rem}
+th{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--muted);border-bottom:2px solid var(--ink);padding:.6em .7em}
+td{border-bottom:1px solid var(--line);padding:.7em;vertical-align:top}
+tbody tr:hover{background:#F6F8FA}
+
+/* lexique */
+.lex{columns:2;column-gap:44px}
+.lex dt{font-family:var(--disp);font-weight:700;break-inside:avoid;margin-top:1.1em}
+.lex dd{margin:.2em 0 0;color:#33475A;font-size:.93rem}
+.lexletter{font-size:1.3rem;margin-top:1.4em}
+.lex dd a{white-space:nowrap}
+.lexnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.6em}
+.lexnav a{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:6px;padding:.25em .6em;text-decoration:none}
+
+/* hub "à paraître" */
+.soon{display:inline-block;font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:99px;padding:.3em .7em}
+
+@media (max-width:900px){
+  .fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+  .lex{columns:1}
+  .marquee{display:none}
+}
+@media (max-width:760px){
+  nav.main,.btn-urgence{display:none}
+  .site .wrap{height:auto;min-height:64px;padding-top:10px;padding-bottom:10px;justify-content:space-between}
+  .logo{font-size:1.02rem;gap:8px;max-width:calc(100% - 58px);line-height:1.05;align-items:center}
+  .logo svg{width:24px;height:24px;margin-top:0}
+  .logo-text{min-width:0;max-width:100%}
+  .logo-baseline{display:block;font-size:.49rem;letter-spacing:.03em;white-space:nowrap}
+  .burger{display:block;flex:none;margin-left:0}
+  .topbar{display:none}
+  .hero{padding:16px 0 42px}
+  .pagehead{padding:16px 0 32px}
+  .hero h1{font-size:clamp(1.5rem,7.3vw,2rem);max-width:none}
+  .hero p.sub{font-size:.98rem;max-width:100%}
+  .searchbox{margin-top:20px;max-width:100%}
+  .searchbox input{padding:.9em 1em;font-size:.96rem}
+  .audience-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;padding:6px}
+  .audience-toggle button{width:100%;text-align:center;padding:.72em .35em;font-size:.8rem;letter-spacing:-.01em}
+  .slider-shell{grid-template-columns:minmax(0,1fr);position:relative}
+  .slider{padding:4px 0 18px}
+  .slider>*{flex:0 0 100%}
+  .slider-side{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;font-size:1rem}
+  .slider-side[data-dir='-1']{left:-8px}
+  .slider-side[data-dir='1']{right:-8px}
+  .acard img.thumb{height:96px}
+  .cta-band{padding:30px 24px}
+  footer.site{padding:34px 0 26px}
+  .fgrid{grid-template-columns:1fr;gap:0}
+  .fgrid > div:first-child{display:none}
+  .fgrid > div:last-child{max-width:260px}
+  .fgrid li{margin:.42em 0}
+  .fbottom{display:none}
+  .urgence-float{right:12px;bottom:12px}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .logo{font-size:.95rem}
+  .hero h1{font-size:1.42rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mq-track{animation:none}
+  .acard{transition:none}
+}
+</style>
+<link rel="stylesheet" href="/assets/site-spacing.css?v=20261104-mobile">
+<link rel="stylesheet" href="/assets/home-refresh.css?v=20261028-adguard-vpn">
+<link rel="stylesheet" href="/assets/cookie-consent.css">
+<link rel="stylesheet" href="/assets/actualites.css?v=20261104-mobile">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "headline": "Est-ce que la Russie influence vraiment la politique française ?", "description": "Ingérences numériques et présidentielle 2027 : attribution, faux médias, piratages, réseaux de diffusion et réflexes pour vérifier une information.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "fr-FR", "author": {"@type": "Organization", "name": "CyberBalise", "url": "https://cyberbalise.fr/a-propos/"}, "publisher": {"@type": "Organization", "name": "CyberBalise", "url": "https://cyberbalise.fr/"}, "mainEntityOfPage": "https://cyberbalise.fr/actualites/ingerence-russe-presidentielle-2027/", "image": "https://cyberbalise.fr/assets/img/dossier-ingerence-russie-election.jpg", "articleSection": "Dossier spécial"}
+</script>
+<link rel="stylesheet" href="/assets/site-footer.css?v=20261117">
+<style>.news-figure img{display:block;width:100%;height:auto;border-radius:12px}</style>
+</head>
+<body class="news-page">
+<header class="site"><div class="wrap">
+  <a class="logo" href="/" aria-label="CyberBalise"><span class="logo-text"><img class="logo-img" src="/assets/img/logo-cyberbalise-header.png?v=20261103" width="760" height="125" alt="CyberBalise" decoding="async"><span class="logo-baseline">Actualités, Guides, Comparatifs</span></span></a>
+  <!-- CB-MENU:DEBUT --><nav class="main" aria-label="Navigation principale"><div class="nav-item"><a href="/actualites/">Actualit&#xE9;s</a></div><div class="nav-item"><a href="/guides/">Guides</a><div class="dropdown"><a href="/particuliers/"><div><strong>Particuliers</strong></div></a><a href="/pro/"><div><strong>Professionnels</strong></div></a></div></div><div class="nav-item"><a href="/offres/">Comparatifs</a><div class="dropdown"><a href="/offres/vpn/"><div><strong>Comparatif VPN</strong></div></a><a href="/offres/antivirus/"><div><strong>Comparatif Antivirus</strong></div></a><a href="/offres/gestionnaires-mots-de-passe/"><div><strong>Comparatif gestionnaires de mots de passe</strong></div></a><a href="/offres/sauvegardes-cloud/"><div><strong>Comparatif sauvegardes cloud</strong></div></a></div></div><div class="nav-item"><a href="/outils/">Ressources</a><div class="dropdown"><a href="/outils/quiz-niveau-cyber/"><div><strong>Quiz : votre niveau cyber</strong></div></a><a href="/outils/checklist-personnalisee/"><div><strong>Checklist personnalisée</strong></div></a><a href="/outils/verificateur-mot-de-passe/"><div><strong>Vérificateur de mot de passe</strong></div></a><a href="/outils/detecteur-arnaque/"><div><strong>Détecteur d'arnaque</strong></div></a><a href="https://fuites.cyberbalise.fr/"><div><strong>Vérifier mes fuites de données</strong></div></a><a href="/outils/indice-usurpabilite/"><div><strong>Indice d'usurpabilité</strong></div></a><a href="/lexique/"><div><strong>Lexique cyber</strong></div></a></div></div></nav><!-- CB-MENU:FIN --><a class="hdr-fb" href="https://www.facebook.com/cyberbalise" target="_blank" rel="noopener noreferrer" aria-label="Suivre CyberBalise sur Facebook (nouvel onglet)" title="Suivez CyberBalise sur Facebook"><img src="/assets/img/social-facebook.svg?v=20261026-logos" width="28" height="28" alt="" decoding="async"></a><a class="hdr-fb hdr-li" href="https://www.linkedin.com/company/cyberbalise/" target="_blank" rel="noopener noreferrer" aria-label="Suivre CyberBalise sur LinkedIn (nouvel onglet)" title="Suivez CyberBalise sur LinkedIn"><img src="/assets/img/social-linkedin.svg?v=20261026-logos" width="28" height="28" alt="" decoding="async"></a>
+  <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<!-- CB-MNAV:DEBUT --><div class="mnav"><div class="mnav-section"><a class="mnav-top" href="/actualites/">Actualit&#xE9;s</a><div class="mnav-children"></div></div><div class="mnav-section"><a class="mnav-top" href="/guides/">Guides</a><div class="mnav-children"><a href="/particuliers/">Particuliers</a><a href="/pro/">Professionnels</a></div></div><div class="mnav-section"><a class="mnav-top" href="/offres/">Comparatifs</a><div class="mnav-children"><a href="/offres/vpn/">Comparatif VPN</a><a href="/offres/antivirus/">Comparatif Antivirus</a><a href="/offres/gestionnaires-mots-de-passe/">Comparatif gestionnaires de mots de passe</a><a href="/offres/sauvegardes-cloud/">Comparatif sauvegardes cloud</a></div></div><div class="mnav-section"><a class="mnav-top" href="/outils/">Ressources</a><div class="mnav-children"><a href="/outils/quiz-niveau-cyber/">Quiz : votre niveau cyber</a><a href="/outils/checklist-personnalisee/">Checklist personnalisée</a><a href="/outils/verificateur-mot-de-passe/">Vérificateur de mot de passe</a><a href="/outils/detecteur-arnaque/">Détecteur d'arnaque</a><a href="https://fuites.cyberbalise.fr/">Vérifier mes fuites de données</a><a href="/outils/indice-usurpabilite/">Indice d'usurpabilité</a><a href="/lexique/">Lexique cyber</a></div></div></div><!-- CB-MNAV:FIN -->
+</header>
+<main>
+  <section class="pagehead news-hero"><div class="wrap">
+    <div class="crumbs"><a href="/">Accueil</a> / <a href="/actualites/">Actualités</a> / Dossier spécial</div>
+    <div class="news-intro"><div>
+      <span class="news-eyebrow">Dossier spécial · Ingérences numériques</span>
+      <h1>Est-ce que la Russie influence vraiment la politique française ?</h1>
+      <p class="news-deck">À l’approche de la présidentielle de 2027, plusieurs opérations de désinformation attribuées à des réseaux prorusses visent le débat public français. Comment sont-elles identifiées, quels moyens utilisent-elles et que sait-on réellement de leurs effets ?</p>
+      <div class="news-meta"><span>Par CyberBalise</span><time datetime="2026-12-10">10 décembre 2026</time><span>Lecture : 15 min</span></div>
+    </div><figure class="news-visual">
+      <img src="/assets/img/dossier-ingerence-russie-election.jpg" width="1500" height="750" decoding="async" alt="Une urne et un ordinateur reliés par un réseau numérique.">
+      <figcaption>Illustration conceptuelle générée par intelligence artificielle.</figcaption>
+    </figure></div>
+  </div></section>
+  <div class="wrap news-layout"><article class="page">
+    <!-- CB-CONTENU:DEBUT -->
+    <div class="news-history"><span><strong>Un dossier de synthèse documentaire</strong><br>Les opérations décrites sont attribuées à leurs sources. Identifier un réseau ne permet pas toujours d'établir publiquement l'identité de son commanditaire ; les effets sur le vote restent difficiles à mesurer.</span></div>
+    <nav class="news-toc" aria-labelledby="sommaire-dossier"><h2 id="sommaire-dossier">Sommaire</h2><ol><li><a href="#230-infox-avant-meme-le-premier-tour">230 infox avant même le premier tour</a></li><li><a href="#comment-sait-on-que-c-est-la-russie-la-mecanique-de-l-attribution">Comment sait-on que c&#x27;est la Russie ? La mécanique de l&#x27;attribution</a></li><li><a href="#pas-que-la-russie-qui-pratique-ce-genre-de-piratage-dans-le-monde">Pas que la Russie : qui pratique ce genre de « piratage » dans le monde ?</a></li><li><a href="#pirater-la-methode-macronleaks">1. Pirater : la méthode « MacronLeaks »</a></li><li><a href="#usurper-les-faux-medias-grandes-vedettes-de-2026">2. Usurper : les faux médias, grandes vedettes de 2026</a></li><li><a href="#fabriquer-l-ia-entre-en-scene">3. Fabriquer : l&#x27;IA entre en scène</a></li><li><a href="#financer-l-argent-des-campagnes-l-autre-levier-d-influence">4. Financer : l&#x27;argent des campagnes, l&#x27;autre levier d&#x27;influence</a></li><li><a href="#amplifier-la-machine-a-saturer">5. Amplifier : la machine à saturer</a></li><li><a href="#un-objectif-possible-fragiliser-la-confiance">Un objectif possible : fragiliser la confiance</a></li><li><a href="#la-riposte-ce-qui-est-mis-en-place">La riposte : ce qui est mis en place</a></li><li><a href="#ce-que-chacun-peut-faire-les-bons-reflexes">Ce que chacun peut faire : les bons réflexes</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+    <h2 id="230-infox-avant-meme-le-premier-tour">230 infox avant même le premier tour</h2>
+      <p>Le 9 décembre 2026, la société américaine NewsGuard, spécialisée dans l&#x27;analyse de l&#x27;information, indiquait avoir recensé <strong>230 fausses informations</strong> attribuées à des opérations russes visant Édouard Philippe, Gabriel Attal et Raphaël Glucksmann, trois personnalités politiques favorables à un soutien ferme à l&#x27;Ukraine (<a href="https://www.france24.com/fr/france/20261209-pr%C3%A9sidentielle-2027-france-la-russie-multiplie-les-infox-pour-discr%C3%A9diter-les-candidats-pro-ukraine-d%C3%A9sinformation">France 24</a>).</p>
+      <p>Dans le périmètre de l&#x27;étude de NewsGuard, Marine Le Pen et Jean-Luc Mélenchon n&#x27;apparaissent pas parmi les cibles de ces 230 infox. Cela ne démontre ni l&#x27;absence de toute autre opération les visant, ni une intention unique de Moscou. Les chercheurs décrivent une campagne qui vise notamment à discréditer des responsables favorables à l&#x27;Ukraine (<a href="https://www.huffingtonpost.fr/politique/article/presidentielle-2027-la-desinformation-russe-epargne-marine-le-pen-et-jean-luc-melenchon-et-ce-n-est-pas-anodin_372005.html">HuffPost/AFP</a>).</p>
+      <p>Les opérations recensées ont commencé dès juillet 2026, plusieurs mois avant le scrutin. Chine Labbé, rédactrice en chef Europe de NewsGuard, souligne la précocité de cette campagne (<a href="https://www.tvanouvelles.ca/2026/09/28/desinformation-russe--explosion-de-faux-reportages-dans-les-medias-europeens">AFP / TVA Nouvelles</a>).</p>
+      <p>Le service français chargé de surveiller ces opérations, <strong>Viginum</strong> (rattaché au Secrétariat général de la défense et de la sécurité nationale), a d&#x27;ailleurs annoncé que plus de 150 opérations d&#x27;ingérence numérique visant des candidats à la présidentielle 2027 ont déjà été détectées (<a href="https://lcp.fr/actualites/ingerences-etrangeres-a-cinq-mois-de-la-presidentielle-la-france-a-deja-detecte-plus-de">LCP</a>).</p>
+      <p>Concrètement, comment ça marche ? La Russie dispose d&#x27;une boîte à outils en cinq étages, que nous détaillons ici.</p>
+      <h3>C&#x27;est quoi, Viginum ?</h3>
+      <p>Viginum est le <strong>service de l&#x27;État chargé de détecter et de caractériser les ingérences numériques étrangères</strong>. Créé en 2021, il est rattaché au Secrétariat général de la défense et de la sécurité nationale (SGDSN). Il travaille sur des données publiquement accessibles, documente les modes opératoires et contribue à informer les autorités et le public ; il ne fait pas lui-même de vérification individuelle des faits (<a href="https://www.sgdsn.gouv.fr/viginum/comprendre-viginum/les-missions-de-viginum">missions de Viginum</a>).</p>
+      <p>Ses équipes analysent les réseaux sociaux et le web en sources ouvertes, identifient les opérations coordonnées et alertent les acteurs concernés. Ses rapports publics décrivent notamment les méthodes de réseaux comme Storm-1516 et permettent d&#x27;examiner les éléments publiés à l&#x27;appui de ses conclusions.</p>
+      <h2 id="comment-sait-on-que-c-est-la-russie-la-mecanique-de-l-attribution">Comment sait-on que c&#x27;est la Russie ? La mécanique de l&#x27;attribution</h2>
+      <p>Avant de détailler les méthodes, une question centrale : comment attribuer une opération à un réseau ou à un État ? L&#x27;attribution repose sur un faisceau d&#x27;indices et sur un degré de confiance qui varie selon les dossiers. Identifier un mode opératoire ne prouve pas automatiquement l&#x27;identité de son commanditaire.</p>
+      <p><strong>D&#x27;abord, caractériser l&#x27;opération.</strong> Viginum retient quatre critères : des allégations manifestement inexactes ou trompeuses ; une diffusion ou volonté de diffusion artificielle ou automatisée, massive et délibérée ; l&#x27;implication directe ou indirecte d&#x27;un acteur étranger ; et une opération de nature à porter atteinte aux intérêts fondamentaux de la Nation (<a href="https://www.sgdsn.gouv.fr/viginum/comprendre-viginum/les-missions-de-viginum">Viginum</a>).</p>
+      <p><strong>Ensuite, l&#x27;attribution se fait par gradation, sur plusieurs familles de preuves</strong> :</p>
+      <ul><li><strong>Les traces techniques</strong> : qui a enregistré le nom de domaine du faux site, quand, avec quelle infrastructure. Exemple : pour viser la majorité en 2024, le réseau CopyCop a enregistré une adresse web presque identique à celle du site officiel — une erreur traçable (<a href="https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516">Viginum</a>).</li><li><strong>L&#x27;empreinte de mode opératoire</strong> : les mêmes schémas réapparaissent d&#x27;une opération à l&#x27;autre (structure seeders/quoters de Matriochka, faux témoignages filmés de Storm-1516), ce qui permet de rattacher chaque nouvelle attaque à des réseaux documentés et suivis depuis 2023.</li><li><strong>Le lien étatique</strong> : c&#x27;est le niveau le plus haut, réservé aux recoupements les plus solides — parfois issus du renseignement, et donc non publiés intégralement.</li></ul>
+      <p><strong>Ce que la France affirme officiellement — et ce qu&#x27;elle dit plus prudemment.</strong> La France a publiquement attribué au renseignement militaire russe le piratage de la campagne d&#x27;Emmanuel Macron en 2017 (<a href="https://www.lemonde.fr/pixels/article/2025/04/29/macron-leaks-la-diplomatie-francaise-accuse-le-renseignement-militaire-russe-d-etre-derriere-le-piratage-de-la-campagne-d-emmanuel-macron-en-2017_6601705_4408996.html">Le Monde</a>). Viginum décrit Storm-1516 comme un mode opératoire informationnel russe, tout en distinguant ses constats techniques de l&#x27;identification des commanditaires (<a href="https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516">rapport Viginum</a>). Raphaël Glucksmann a affirmé avoir été informé d&#x27;une attaque liée à Storm-1516, qu&#x27;il attribue au GRU (<a href="https://euradio.fr/emission/4q5p-eurodesinfo/Om5P-storm-1516-un-mode-operatoire-en-quatre-etapes">euradio</a>).</p>
+      <p><strong>Le recoupement des sources.</strong> Les rapports publics de Viginum, les travaux de NewsGuard et les enquêtes de journalistes ou de chercheurs peuvent se compléter. Ils n&#x27;étudient cependant pas toujours les mêmes opérations et ne constituent pas nécessairement des preuves entièrement indépendantes.</p>
+      <p><strong>Les limites, assumées.</strong> Les opérations sont conçues pour brouiller les pistes. Les indices disponibles peuvent permettre de rattacher une campagne à un mode opératoire sans établir publiquement l&#x27;identité de chaque exécutant ou commanditaire. L&#x27;attribution doit donc être présentée avec son niveau de confiance et ses sources.</p>
+      <h3>Influence vs ingérence : qu&#x27;est-ce que ces mots veulent dire en droit ?</h3>
+      <p><strong>Influence et ingérence ne sont pas des catégories pénales simples.</strong> La distinction aide à décrire des pratiques, mais leur qualification juridique dépend des faits et des textes applicables.</p>
+      <p><strong>L&#x27;influence</strong> peut prendre des formes ouvertes : diplomatie publique, communication institutionnelle, diffusion de médias ou lobbying. Une communication attribuable à un État n&#x27;est pas, à elle seule, une ingérence numérique étrangère au sens retenu par Viginum.</p>
+      <p><strong>L&#x27;ingérence</strong> désigne, dans le débat public, des interventions étrangères visant notamment à peser sur les institutions ou le débat démocratique. Les opérations clandestines et trompeuses en sont une manifestation, mais la dissimulation seule ne suffit pas à établir une infraction. Pour le numérique, Viginum applique les quatre critères précisés ci-dessus (<a href="https://www.sgdsn.gouv.fr/viginum/comprendre-viginum/les-missions-de-viginum">Viginum</a>).</p>
+      <p><strong>En droit français</strong>, des faits précis peuvent relever de différentes infractions selon les circonstances. La loi du 22 décembre 2018 prévoit notamment une procédure judiciaire d&#x27;urgence visant certaines fausses informations diffusées de façon artificielle ou automatisée et massive en période électorale (<a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037847559/">Légifrance</a>). Un projet de loi déposé en juillet 2026 propose d&#x27;étendre certains dispositifs : son adoption et son contenu définitif restent à vérifier (<a href="https://www.senat.fr/dossier-legislatif/pjl25-913.html">Sénat</a>).</p>
+      <p><strong>Et la France dans tout ça ?</strong> En 2020, Facebook a supprimé des réseaux de comptes liés à des individus associés à l&#x27;armée française et visant plusieurs pays africains. Graphika a documenté des techniques de comptes fictifs comparables à celles d&#x27;autres opérations ; le contexte, les objectifs et les responsabilités doivent être examinés séparément (<a href="https://www.graphika.com/reports/more-troll-kombat">Graphika</a>).</p>
+      <p><strong>Pour le lecteur de CyberBalise</strong> : les critères opérationnels de Viginum servent à caractériser une menace informationnelle. Ils ne constituent pas, à eux seuls, une décision de justice ni la preuve d&#x27;une infraction pénale.</p>
+      <h2 id="pas-que-la-russie-qui-pratique-ce-genre-de-piratage-dans-le-monde">Pas que la Russie : qui pratique ce genre de « piratage » dans le monde ?</h2>
+      <p>Prendre la Russie comme seul exemple d&#x27;État pratiquant les opérations numériques clandestines serait trompeur. La technique — pirater, usurper, amplifier — est partagée par de nombreux États, et pas seulement ceux que l&#x27;Occident désigne : les démocraties occidentales, France comprise, ont aussi leur dossier. Voici le panorama.</p>
+      <p><strong>Les autres États accusés d&#x27;attaquer l&#x27;Occident.</strong> La <strong>Chine</strong> et l&#x27;<strong>Iran</strong> complètent le trio identifié par la commission d&#x27;enquête parlementaire de 2023 comme principales menaces pour la France. Pékin privilégie l&#x27;influence discrète et le cyberespionnage massif plutôt que les infox bruyantes ; Téhéran mène régulièrement des campagnes d&#x27;influence et des piratages visant des opposants et des médias. <strong>La Corée du Nord</strong>, elle, pirate pour financer son régime (détournements massifs de cryptomonnaies) et mène des campagnes d&#x27;influence à visée politique. <strong>La Turquie</strong> a été publiquement mise en cause par Emmanuel Macron dès 2021 pour des « tentatives d&#x27;ingérence » dans la présidentielle française (<a href="https://www.lefigaro.fr/flash-actu/macron-il-y-aura-des-tentatives-d-ingerence-de-la-turquie-dans-l-election-presidentielle-20210323">Le Figaro</a>). Des opérations associées à des acteurs situés en <strong>Azerbaïdjan</strong> ont également été documentées par Viginum (<a href="https://www.defense.gouv.fr/actualites/viginum-rempart-contre-ingerences-numeriques-etrangeres">defense.gouv.fr</a>).</p>
+      <p><strong>Et les démocraties occidentales dans tout ça ?</strong> Elles ne sont pas spectatrices :</p>
+      <ul><li><strong>États-Unis / Israël — Stuxnet (2010)</strong> : ce ver informatique, largement attribué aux États-Unis et à Israël, a endommagé des centrifugeuses nucléaires iraniennes. C&#x27;est un exemple marquant de sabotage informatique attribué à des États (<a href="https://fr.wikipedia.org/wiki/Stuxnet">Wikipédia</a>, <a href="https://www.nouvelobs.com/rue89/rue89-internet/20120604.RUE0433/stuxnet-comment-les-etats-unis-et-israel-ont-pirate-le-nucleaire-iranien.html">Nouvel Obs</a>).</li><li><strong>États-Unis — le groupe « Equation »</strong> : la NSA est soupçonnée depuis 2015 par l&#x27;éditeur Kaspersky d&#x27;être derrière la « plus vaste opération de piratage de tous les temps », capable d&#x27;installer des implants dans les disques durs du monde entier (<a href="https://www.lepoint.fr/high-tech-internet/cyberespionnage-equation-la-plus-vaste-operation-de-piratage-de-tous-les-temps-18-02-2015-1905937_47.php">Le Point</a>).</li><li><strong>France — Centrafrique et Mali (2019-2020)</strong> : environ cent faux comptes Facebook liés à l&#x27;armée française, usurpant des médias et ONG locales pour contrer la propagande de Wagner, supprimés par la plateforme sur la base d&#x27;une enquête Graphika/Stanford (<a href="https://www.lemonde.fr/pixels/article/2020/12/15/facebook-met-fin-a-une-operation-d-interference-en-afrique-emanant-d-individus-lies-a-l-armee-francaise_6063505_4408996.html">Le Monde</a>).</li><li><strong>Israël — Pegasus</strong> : le logiciel espion de NSO Group, installé sur les téléphones de journalistes, de militants et de chefs d&#x27;État alliés, est un outil d&#x27;une entreprise israélienne utilisé par des États clients pour cibler notamment des journalistes et des militants.</li></ul>
+      <p><strong>La différence, alors ?</strong> Ces exemples ne sont pas équivalents : sabotage, espionnage et manipulation de l&#x27;information poursuivent des objectifs différents. Certaines techniques se ressemblent, comme les faux comptes, mais leurs cibles, leur contexte et les responsabilités établies doivent être examinés au cas par cas.</p>
+      <h2 id="pirater-la-methode-macronleaks">1. Pirater : la méthode « MacronLeaks »</h2>
+      <p>C&#x27;est l&#x27;opération historique. En 2017, à quelques heures du second tour de la présidentielle, près de 9 gigaoctets de messages, notes et documents internes piratés dans l&#x27;équipe de campagne d&#x27;Emmanuel Macron sont publiés en masse sur un forum américain, puis relayés par des comptes proches du Kremlin sous le hashtag #MacronLeaks.</p>
+      <p>La diffusion a été limitée en France, notamment par la période de réserve électorale ; son effet exact sur le scrutin reste difficile à mesurer. La mécanique associe piratage de campagne et publication de documents pour leur donner l&#x27;apparence d&#x27;une révélation journalistique.</p>
+      <p>La France a formellement attribué cette attaque au GRU en avril 2025 (<a href="https://www.lemonde.fr/pixels/article/2025/04/29/macron-leaks-la-diplomatie-francaise-accuse-le-renseignement-militaire-russe-d-etre-derriere-le-piratage-de-la-campagne-d-emmanuel-macron-en-2017_6601705_4408996.html">Le Monde</a>), et APT28 reste l&#x27;une des menaces cyber les plus actives contre les institutions européennes. Pour 2027, le scénario « piratage + fuite ciblée, à quelques jours du scrutin » reste l&#x27;un des plus redoutés par les services français.</p>
+      <figure class="news-figure"><img src="/assets/img/dossier-ingerence-russie-desinformation.jpg" width="1500" height="750" loading="lazy" decoding="async" alt="Un téléphone et une loupe devant des cartes d’actualité reliées entre elles."><figcaption>Illustration conceptuelle générée par intelligence artificielle.</figcaption></figure>
+      <h2 id="usurper-les-faux-medias-grandes-vedettes-de-2026">2. Usurper : les faux médias, grandes vedettes de 2026</h2>
+      <p>Les faux médias occupent une place importante dans les campagnes étudiées. Deux modes opératoires prorusses, déjà documentés par Viginum depuis 2023-2024, reviennent dans les analyses (<a href="https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516">Viginum</a>) :</p>
+      <ul><li><strong>Matriochka</strong> (la poupée gigogne) — responsable, selon NewsGuard, de <strong>93 % des infox</strong> de la campagne actuelle (215 sur 230). Sa méthode : produire en masse de faux reportages qui <strong>usurpent l&#x27;identité graphique, les logos et parfois des adresses proches de celles de vrais médias</strong> (France 24, Libération, Le Figaro, BFMTV, Le Parisien, Blast, Reporterre…). Ces contenus sont ensuite relayés par des comptes automatisés.</li><li><strong>Storm-1516</strong> — potentiellement <strong>coordonnée par un service de renseignement russe</strong> selon Viginum. Sa spécialité : de faux témoignages filmés et de faux documents, déposés sur des sites frauduleux qui copient de grands titres de presse. Selon NewsGuard, les publications relayant treize de ces infox cumulaient <strong>environ 137,6 millions de vues</strong> sur X au 6 décembre 2026 (<a href="https://www.france24.com/fr/france/20261209-pr%C3%A9sidentielle-2027-france-la-russie-multiplie-les-infox-pour-discr%C3%A9diter-les-candidats-pro-ukraine-d%C3%A9sinformation">France 24</a>). Ces vues ne correspondent pas nécessairement à autant de personnes distinctes ou convaincues.</li></ul>
+      <p>Le mode opératoire de Matriochka se déroule notamment en deux temps, détaillés par Viginum (<a href="https://www.franceinfo.fr/monde/russie/storm-1516-matriochka-qui-sont-les-acteurs-de-l-ingerence-russe-et-quel-est-leur-mode-operatoire_8137145.html">franceinfo</a>) :</p>
+      <ol><li><strong>Les « seeders »</strong> publient le faux contenu (faux reportage, vidéo, mème) ;</li><li><strong>Les « quoters »</strong> le relaient en masse… en répondant directement aux vrais journalistes et aux cellules de vérification : « Pourquoi ne parlez-vous pas de cette &quot;révélation&quot; ? »</li></ol>
+      <p>Ces relais peuvent donner une visibilité artificielle aux faux contenus et <strong>mettre sous pression les médias et les équipes de vérification</strong>.</p>
+      <h2 id="fabriquer-l-ia-entre-en-scene">3. Fabriquer : l&#x27;IA entre en scène</h2>
+      <p>Depuis l&#x27;été 2026, les cibles ont fait les frais de faux contenus parfois fabriqués ou amplifiés à l&#x27;aide d&#x27;outils numériques, dont l&#x27;intelligence artificielle. Les sources ne permettent pas d&#x27;attribuer automatiquement chaque contenu à une IA. Parmi les exemples rapportés par NewsGuard et les médias (<a href="https://www.franceinfo.fr/monde/russie/storm-1516-matriochka-qui-sont-les-acteurs-de-l-ingerence-russe-et-quel-est-leur-mode-operatoire_8137145.html">franceinfo</a>, <a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-ce-que-l-on-sait-des-reseaux-de-desinformation-qui-visent-plusieurs-candidats/">Toute l&#x27;Europe</a>) :</p>
+      <ul><li>une <strong>fausse vidéo attribuée à Storm-1516</strong> affirmant qu&#x27;Édouard Philippe souffrait d&#x27;une maladie dégénérative (21 juillet 2026) ;</li><li>de faux articles imitant le média Blast, accusant Raphaël Glucksmann et sa compagne Léa Salamé d&#x27;avoir <strong>soudoyé des médias</strong> ;</li><li>de fausses vidéos prétendant que Gabriel Attal était atteint de la maladie de Parkinson ou qu&#x27;il <strong>avait triché lors d&#x27;un débat grâce à une oreillette</strong> ;</li><li>une fausse vidéo imitant le magazine <em>Public</em> (22,8 millions de vues sur X) faisant dire à Raphaël Glucksmann que « les femmes n&#x27;ont pas leur place en politique » ;</li><li>un faux site copiant l&#x27;identique de Reporterre l&#x27;accusant d&#x27;avoir dépensé 2 millions d&#x27;euros en jets privés.</li></ul>
+      <p>La qualité des faux contenus varie. Leur multiplication peut saturer l&#x27;espace informationnel et compliquer le travail de vérification, sans que l&#x27;on puisse en déduire une intention précise pour chaque contenu. Les indicateurs de vues ne mesurent pas non plus le nombre de personnes convaincues.</p>
+      <p>Un précédent donne la mesure de la sophistication : lors des législatives de juin 2024, le réseau CopyCop (associé à Storm-1516) avait enregistré une adresse web presque identique à celle de la majorité, puis imité sa charte graphique pour faire croire que la coalition proposait une <strong>« prime Macron » de 100 € en échange du vote</strong> — une manipulation visant directement à décrédibiliser le scrutin (<a href="https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516">Viginum</a>).</p>
+      <h2 id="financer-l-argent-des-campagnes-l-autre-levier-d-influence">4. Financer : l&#x27;argent des campagnes, l&#x27;autre levier d&#x27;influence</h2>
+      <p>L&#x27;influence ne passe pas que par les écrans : elle passe aussi par le portefeuille, et le précédent est documenté de longue date. En 2014, le Front national a obtenu <strong>deux prêts russes pour un total d&#x27;environ 11 millions d&#x27;euros</strong> — dont 9,4 millions auprès d&#x27;une banque tchèco-russe liée au Kremlin — pour financer ses campagnes (<a href="https://www.mediapart.fr/journal/france/dossier/largent-russe-du-rassemblement-national">Mediapart</a>). Le parti a mis des années à s&#x27;en sortir, remboursant en septembre 2023 par anticipation un emprunt de plus de 6 millions d&#x27;euros auprès de la société russe Aviazapchast, liée à l&#x27;armée russe (<a href="https://www.lemonde.fr/politique/article/2023/09/21/le-rn-espere-faire-oublier-ses-liens-avec-la-russie-en-remboursant-l-encombrant-pret-russe_6190271_823448.html">Le Monde</a>).</p>
+      <p>Pourquoi le financement compte : un prêt peut créer une <strong>dépendance financière</strong> et des risques de pression. La commission d&#x27;enquête de l&#x27;Assemblée nationale sur les ingérences a examiné ces questions (<a href="https://www.assemblee-nationale.fr/dyn/16/comptes-rendus/ceingeren/l16ceingeren2223034_compte-rendu">Assemblée nationale</a>). Un emprunt ne démontre cependant pas, à lui seul, une intervention sur une décision politique.</p>
+      <h2 id="amplifier-la-machine-a-saturer">5. Amplifier : la machine à saturer</h2>
+      <p>Dernier étage, celui qui donne aux précédents leur puissance de feu : l&#x27;amplification. Les infox fabriquées par Matriochka ou Storm-1516 ne « décollent » pas seules. Elles sont poussées par :</p>
+      <ul><li>des <strong>réseaux de bots et de comptes coordonnés</strong> qui repartagent les contenus en rafale ;</li><li>des <strong>médias étrangers rémunérés</strong> pour reprendre les faux articles, leur conférant un vernis de crédibilité ;</li><li>la <strong>propagande d&#x27;État russe</strong> (agences, diplomates, comptes officiels) qui relaie à son tour ces « révélations » ;</li><li>des <strong>relais occidentaux prorusses</strong>, souvent à leur insu — c&#x27;est là toute la subtilité du système.</li></ul>
+      <p>Résultat : des contenus parfois indétectables des premières lignes de défense atteignent des dizaines de millions de vues cumulées sur X, comme l&#x27;ont documenté les rapports de Viginum et NewsGuard.</p>
+      <h2 id="un-objectif-possible-fragiliser-la-confiance">Un objectif possible : fragiliser la confiance</h2>
+      <p>Ces opérations peuvent chercher à discréditer des responsables, des médias ou des institutions et à affaiblir la confiance dans le débat public. Leurs objectifs précis varient selon les campagnes ; leur visibilité ne permet pas, à elle seule, de mesurer leur influence sur les électeurs.</p>
+      <p>Autre leçon des rapports : l&#x27;ingérence <strong>cherche la surréaction</strong>. Dans son guide destiné aux équipes de campagne publié en novembre, Viginum met en garde contre la « surréaction médiatique ou politique », que les acteurs malveillants « exploitent comme indicateur clé de succès auprès de leurs bailleurs de fonds » (<a href="https://www.franceinfo.fr/vrai-ou-fake/presidentielle-comment-franceinfo-enquete-sur-les-ingerences-etrangeres-sans-donner-de-visibilite-aux-infox_8322009.html">franceinfo</a>). D&#x27;où le dilemme des candidats : démentir, c&#x27;est amplifier ; se taire, c&#x27;est laisser courir.</p>
+      <h2 id="la-riposte-ce-qui-est-mis-en-place">La riposte : ce qui est mis en place</h2>
+      <ul><li><strong>Viginum</strong>, en alerte permanente, détecte et attribue publiquement les opérations (Matriochka, Storm-1516, CopyCop sont ainsi nommés et documentés) ;</li><li>le <strong>parquet de Paris</strong> a ouvert des enquêtes dès août 2026 sur les ingérences visant Raphaël Glucksmann, puis Édouard Philippe et Gabriel Attal (<a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-ce-que-l-on-sait-des-reseaux-de-desinformation-qui-visent-plusieurs-candidats/">Toute l&#x27;Europe</a>) ;</li><li>un <strong>projet de loi « anti-ingérence »</strong> présenté le 22 juillet 2026 vise à étendre à tous les scrutins la procédure d&#x27;urgence permettant de faire cesser la diffusion massive et artificielle de fausses informations, et à durcir les peines contre les producteurs de faux contenus en période électorale ;</li><li>l&#x27;<strong>Union européenne</strong> dispose du règlement DSA, qui permet de sanctionner les plateformes jusqu&#x27;à 6 % de leur chiffre d&#x27;affaires mondial en cas de manquement.</li></ul>
+      <h2 id="ce-que-chacun-peut-faire-les-bons-reflexes">Ce que chacun peut faire : les bons réflexes</h2>
+      <ol><li><strong>Vérifier la source avant de partager</strong> : l&#x27;URL exacte du site est-elle identique à celle du vrai média ? Les faux sites n&#x27;en diffèrent parfois que d&#x27;un ou deux caractères.</li><li><strong>Se méfier des vidéos « révélations »</strong> sans reprise par aucune rédaction reconnue, surtout si elles sont choquantes ou mettent en cause un candidat.</li><li><strong>Regarder la qualité</strong> : images IA imparfaites, voix synthétiques, absence de date ou d&#x27;auteur sont des signaux d&#x27;alarme, sans constituer des preuves à eux seuls.</li><li><strong>Ne pas relayer « pour info »</strong> : amplifier même en le démentissant peut accroître la visibilité du faux.</li><li><strong>Consulter les vérifications des rédactions</strong> et les rapports publics de Viginum avant de partager un contenu viral.</li></ol>
+      <p><strong>En résumé.</strong> Les opérations documentées peuvent combiner piratage, fabrication de faux contenus, usurpation de médias et amplification coordonnée. Leur ampleur ou leur visibilité ne permet pas, à elle seule, de mesurer leur influence sur le vote. Avant de partager, mieux vaut vérifier la source et rechercher des confirmations indépendantes.</p>
+      <section class="news-source" aria-labelledby="sources"><h2 id="sources">Sources principales</h2><p>Sources principales : rapports Viginum/SGDSN (<a href="https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516">Storm-1516</a>, <a href="https://www.sgdsn.gouv.fr/viginum/actualites/bilan-des-ingerences-numeriques-etrangeres-ayant-cible-les-elections-municipales">bilan des municipales 2026</a>), <a href="https://www.france24.com/fr/france/20261209-pr%C3%A9sidentielle-2027-france-la-russie-multiplie-les-infox-pour-discr%C3%A9diter-les-candidats-pro-ukraine-d%C3%A9sinformation">NewsGuard, cité par France 24</a>, <a href="https://www.franceinfo.fr/monde/russie/storm-1516-matriochka-qui-sont-les-acteurs-de-l-ingerence-russe-et-quel-est-leur-mode-operatoire_8137145.html">franceinfo</a>, <a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-ce-que-l-on-sait-des-reseaux-de-desinformation-qui-visent-plusieurs-candidats/">Toute l&#x27;Europe</a>, <a href="https://www.lemonde.fr/pixels/article/2025/04/29/macron-leaks-la-diplomatie-francaise-accuse-le-renseignement-militaire-russe-d-etre-derriere-le-piratage-de-la-campagne-d-emmanuel-macron-en-2017_6601705_4408996.html">Le Monde</a>, <a href="https://www.mediapart.fr/journal/france/dossier/largent-russe-du-rassemblement-national">Mediapart</a>.</p><p>Sources consultées le 10 décembre 2026. Les attributions et les chiffres reflètent les informations disponibles à cette date.</p></section>
+    <!-- CB-CONTENU:FIN -->
+  </article><aside class="news-sidebar" aria-label="Guides complémentaires"><section>
+    <h2>À lire aussi</h2>
+    <a class="news-side-link" href="/actualites/chimeraz-donnees-partis-politiques/">ChimeraZ : les données des partis politiques</a>
+    <a class="news-side-link" href="/particuliers/menaces/deepfakes-et-arnaques-a-lia/">Reconnaître les deepfakes</a>
+    <a class="news-side-link" href="/outils/detecteur-arnaque/">Détecteur d’arnaque</a>
+  </section></aside></div>
+</main>
+<footer class="site"><div class="wrap fsimple">
+  <h4>Copyright <span class="brand"><span class="sr-only">CyberBalise</span><span aria-hidden="true">CYBER<span class="b-accent">BALISE</span></span></span> 2026</h4>
+  <ul><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="/lexique/">Lexique cyber</a></li><li><a href="/transparence-affiliation/">Notre modèle</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul>
+</div></footer>
+<script>
+const burger=document.querySelector('.burger'),mnav=document.querySelector('.mnav');
+if(burger)burger.addEventListener('click',()=>{const o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+/* Menu déroulant : au toucher (tablette) ou au clic, le 1er appui ouvre le sous-menu au lieu de quitter la page */
+const navItems=document.querySelectorAll('nav.main .nav-item');
+const touch=window.matchMedia('(hover: none)');
+navItems.forEach(it=>{const a=it.querySelector(':scope>a');if(!a||!it.querySelector('.dropdown'))return;
+  a.setAttribute('aria-haspopup','true');a.setAttribute('aria-expanded','false');
+  a.addEventListener('click',e=>{if(!touch.matches&&e.detail!==0)return;if(it.classList.contains('open'))return;
+    e.preventDefault();navItems.forEach(x=>{x.classList.remove('open');const l=x.querySelector(':scope>a');if(l)l.setAttribute('aria-expanded','false')});
+    it.classList.add('open');a.setAttribute('aria-expanded','true')});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('nav.main'))navItems.forEach(x=>{x.classList.remove('open');const l=x.querySelector(':scope>a');if(l)l.setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')navItems.forEach(x=>x.classList.remove('open'))});
+</script>
+<script src="/assets/cookie-consent.js"></script>
+</body>
+</html>
