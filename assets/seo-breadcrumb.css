@@ -1,0 +1,6 @@
+.seo-breadcrumb{max-width:1080px;margin:12px auto;padding:0 20px;font-family:var(--mono,ui-monospace,monospace);font-size:.72rem;line-height:1.6;color:var(--muted,#4D6377)}
+.seo-breadcrumb ol{display:flex;flex-wrap:wrap;gap:.2em .55em;margin:0;padding:0;list-style:none}
+.seo-breadcrumb li+li::before{content:"›";margin-right:.55em;color:var(--muted,#4D6377)}
+.seo-breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.seo-breadcrumb [aria-current="page"]{color:var(--ink,#132232);font-weight:600}
+.seo-breadcrumb a:focus-visible{outline:2px solid var(--orange,#E4572E);outline-offset:2px}
