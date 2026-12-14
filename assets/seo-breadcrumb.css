@@ -4,3 +4,4 @@
 .seo-breadcrumb a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .seo-breadcrumb [aria-current="page"]{color:var(--ink,#132232);font-weight:600}
 .seo-breadcrumb a:focus-visible{outline:2px solid var(--orange,#E4572E);outline-offset:2px}
+.seo-picture{display:contents}

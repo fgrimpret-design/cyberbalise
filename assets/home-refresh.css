@@ -604,6 +604,23 @@ body.home-refresh {
   object-position: center;
 }
 
+.home-refresh .seller-card-brand-name {
+  display: flex;
+  flex: 0 1 120px;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  width: 120px;
+  min-height: 44px;
+  padding: 5px 7px;
+  border: 1px solid #e0e9f6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--home-ink);
+  font: 700 .76rem/1.2 var(--disp);
+  text-align: center;
+}
+
 .home-refresh .best-seller-card .seller-card-logo {
   max-width: 150px;
   object-fit: contain;

@@ -331,7 +331,9 @@ tbody tr:hover{background:#F6F8FA}
 <meta name="mitgo-verification" content="50ec7175-3d4e-47ca-836c-24de1b586fad" />
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 <link rel="stylesheet" href="/assets/site-footer.css?v=20261117">
-<link rel="stylesheet" href="/assets/seo-breadcrumb.css">
+<link rel="stylesheet" href="/assets/seo-breadcrumb.css"><link rel="alternate" type="application/rss+xml" title="CyberBalise — Actualités" href="https://cyberbalise.fr/feed.xml">
+<link rel="preload" as="image" href="/assets/img/hero-home.jpg?v=1" fetchpriority="high">
+
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cyberbalise.fr/#organization","name":"CyberBalise","url":"https://cyberbalise.fr/","logo":{"@type":"ImageObject","url":"https://cyberbalise.fr/assets/img/logo-cyberbalise-header.png","width":760,"height":125},"description":"Guides, comparatifs et fiches réflexes en cybersécurité pour les particuliers et les professionnels."},{"@type":"WebSite","@id":"https://cyberbalise.fr/#website","url":"https://cyberbalise.fr/","name":"CyberBalise","inLanguage":"fr-FR","publisher":{"@id":"https://cyberbalise.fr/#organization"}}]}</script>
 </head><body class="home-refresh">
 <header class="site"><div class="wrap">
@@ -357,7 +359,6 @@ tbody tr:hover{background:#F6F8FA}
       <h2 class="home-categories-title" id="home-categories-title">Top catégories</h2>
       <a class="home-category-card" href="/particuliers/appareils/">
         <span class="home-category-thumb" aria-hidden="true">
-          <img src="/assets/img/editorial-particuliers-appareils-antivirus-encore-utile.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">
           <span class="home-category-index">01</span>
         </span>
         <span><strong>Protéger mes appareils</strong><small>Téléphone, box, Wi-Fi et sauvegardes</small></span>
@@ -365,7 +366,6 @@ tbody tr:hover{background:#F6F8FA}
       </a>
       <a class="home-category-card" href="/particuliers/comptes/">
         <span class="home-category-thumb" aria-hidden="true">
-          <img src="/assets/img/editorial-particuliers-comptes-gestionnaires-de-mots-de-passe.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">
           <span class="home-category-index">02</span>
         </span>
         <span><strong>Sécuriser mes comptes</strong><small>Mots de passe, double authentification, vie privée</small></span>
@@ -373,7 +373,6 @@ tbody tr:hover{background:#F6F8FA}
       </a>
       <a class="home-category-card" href="/offres/">
         <span class="home-category-thumb" aria-hidden="true">
-          <img src="/assets/img/editorial-offres.jpg" width="640" height="480" loading="lazy" decoding="async" alt="">
           <span class="home-category-index">03</span>
         </span>
         <span><strong>Choisir mes outils</strong><small>VPN, sauvegardes et solutions cyber</small></span>
@@ -435,12 +434,12 @@ tbody tr:hover{background:#F6F8FA}
             <ul class="seller-features"><li>2,97 € par mois (80,31 € pour 27 mois)</li><li>10 appareils (Gold) ou 20 (Platinum)</li><li>Garantie 30 jours · offre gratuite avec publicités</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://www.jdoqocy.com/click-101904907-15554461" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">VPN</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/surfshark-logo.svg" width="128" height="44" loading="lazy" decoding="async" alt="Surfshark"></div>
+            <div class="seller-card-header"><span class="product-label">VPN</span><span class="seller-card-brand-name">Surfshark</span></div>
             <p class="seller-feature">-88 % + 3 mois offerts (Black Friday)</p>
             <ul class="seller-features"><li>Dès 2,49 € par mois (67,23 € les 27 premiers mois, hors taxes)</li><li>Appareils illimités</li><li>Garantie 30 jours · antivirus et alerte fuites avec One</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://dhwnh.com/g/xc497owldv7c685e2c99a9584d7a686701e76ad0/?subid=adguard-vpn" target="_blank" rel="sponsored noopener noreferrer" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">VPN</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/adguard-vpn.svg" width="142" height="24" loading="lazy" decoding="async" alt="AdGuard VPN"></div>
+            <div class="seller-card-header"><span class="product-label">VPN</span><span class="seller-card-brand-name">AdGuard VPN</span></div>
             <p class="seller-feature">−80 % sur 2 ans — Halloween</p>
             <ul class="seller-features"><li>2,16 €/mois, facturés sur 2 ans · TVA éventuelle</li><li>10 appareils · gratuit : 3 Go/mois</li><li>Garantie 30 jours sur 1 an ou plus · promo jusqu’au 1er novembre</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
@@ -450,27 +449,27 @@ tbody tr:hover{background:#F6F8FA}
       <div class="home-category-panel" id="panel-antivirus" role="tabpanel" aria-labelledby="tab-antivirus" hidden>
         <div class="best-sellers-grid">
           <a href="https://bitdefender.f9tmep.net/c/7824654/827481/4466?subId1=home" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Antivirus</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/bitdefender.png" width="190" height="28" loading="lazy" decoding="async" alt="Bitdefender"></div>
+            <div class="seller-card-header"><span class="product-label">Antivirus</span><span class="seller-card-brand-name">Bitdefender</span></div>
             <p class="seller-feature">-50 % sur les formules</p>
             <ul class="seller-features"><li>Dès 25 € la première année (3 appareils)</li><li>Jusqu’à 5 appareils · Windows, macOS, Android et iOS</li><li>VPN illimité avec Premium Security</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://www.anrdoezrs.net/click-101904907-15449492?sid=surfshark-antivirus" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Antivirus</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/surfshark-logo.svg" width="128" height="44" loading="lazy" decoding="async" alt="Surfshark Antivirus"></div>
+            <div class="seller-card-header"><span class="product-label">Antivirus</span><span class="seller-card-brand-name">Surfshark Antivirus</span></div>
             <p class="seller-feature">-88 % + 3 mois offerts (pack One)</p>
             <ul class="seller-features"><li>Dès 2,49 € par mois (67,23 € les 27 premiers mois, hors taxes)</li><li>Antivirus, VPN et alerte fuites de données</li><li>Windows, macOS, Android · garantie 30 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://www.tkqlhce.com/click-101904907-15329858?sid=panda-security" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Antivirus</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/panda-security.svg" width="150" height="39" loading="lazy" decoding="async" alt="Panda Dome"></div>
+            <div class="seller-card-header"><span class="product-label">Antivirus</span><span class="seller-card-brand-name">Panda Dome</span></div>
             <p class="seller-feature">-60 % sur Panda Dome</p>
             <ul class="seller-features"><li>Dès 15,98 € la première année (Essential, 1 appareil)</li><li>Windows, macOS, Android et iOS</li><li>Renouvellement annoncé au même prix · évaluation de 30 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://www.anrdoezrs.net/click-101904907-14452255?sid=malwarebytes-cyberbalise-antivirus" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Antivirus</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/malwarebytes.png" width="128" height="44" loading="lazy" decoding="async" alt="Malwarebytes"></div>
+            <div class="seller-card-header"><span class="product-label">Antivirus</span><span class="seller-card-brand-name">Malwarebytes</span></div>
             <p class="seller-feature">-25 % sur 2 ans</p>
             <ul class="seller-features"><li>60,22 € les 2 ans pour 1 appareil (au lieu de 80,30 €)</li><li>Windows, macOS, Android et iOS</li><li>Garantie 60 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://www.tkqlhce.com/click-101904907-15733644?sid=intego-antivirus" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Antivirus Mac</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/intego.svg" width="106" height="30" loading="lazy" decoding="async" alt="Intego ONE"></div>
+            <div class="seller-card-header"><span class="product-label">Antivirus Mac</span><span class="seller-card-brand-name">Intego ONE</span></div>
             <p class="seller-feature">-25 % à -35 % sur 2 ans</p>
             <ul class="seller-features"><li>Dès 2,03 € par mois (2 ans)</li><li>Renouvellement tous les 2 ans à 64,99 €</li><li>Support Mac 24 h/24 · garantie 30 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
@@ -480,22 +479,22 @@ tbody tr:hover{background:#F6F8FA}
       <div class="home-category-panel" id="panel-passwords" role="tabpanel" aria-labelledby="tab-passwords" hidden>
         <div class="best-sellers-grid">
           <a href="https://click.linksynergy.com/fs-bin/click?id=XG%2fyuRdqDg0&amp;offerid=2065364.2&amp;type=3&amp;subid=home" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/keeper-logo.svg" width="128" height="44" loading="lazy" decoding="async" alt="Keeper"></div>
+            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><span class="seller-card-brand-name">Keeper</span></div>
             <p class="seller-feature">-50 % la première année</p>
             <ul class="seller-features"><li>Personal : 1,92 € par mois (au lieu de 3,84 €)</li><li>Family : 4,11 € par mois pour 5 utilisateurs</li><li>Appareils et mots de passe illimités</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://www.kqzyfj.com/click-101904907-17262576?sid=nordpass" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/nordpass-logo.svg" width="128" height="44" loading="lazy" decoding="async" alt="NordPass"></div>
+            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><span class="seller-card-brand-name">NordPass</span></div>
             <p class="seller-feature">-53 % + 3 mois offerts (Black Friday)</p>
             <ul class="seller-features"><li>Premium dès 1,39 € par mois (37,53 € les 27 premiers mois, hors taxes)</li><li>Family : 2,49 € par mois pour 6 comptes</li><li>Garantie 30 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://proton.me/fr/l/bf-pass-offers-2026?visitorId=ho-102889ab501a182746abfaee562853-42&amp;hfp=false&amp;spl=21481&amp;aap=21481&amp;offer_id=42" target="_blank" rel="sponsored noopener noreferrer" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/proton-pass-logo-light.svg" width="179" height="36" loading="lazy" decoding="async" alt="Proton Pass"></div>
+            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><span class="seller-card-brand-name">Proton Pass</span></div>
             <p class="seller-feature">−60 % sur un an (Black Friday)</p>
             <ul class="seller-features"><li>Pass Plus : 1,99 €/mois, facturé 23,88 € la première année, puis 35,88 €/an</li><li>Alias illimités, 2FA et partage sécurisé</li><li>Garantie satisfait ou remboursé de 30 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
           <a href="https://wbbsv.com/g/0m2otdnpmp7c685e2c99d35fce75bd/?ulp=https%3A%2F%2Fwww.lastpass.com%2Ffr%2Fproducts%2Fpremium-password-manager&amp;subid=home" target="_blank" rel="sponsored noopener" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/lastpass-logo.svg" width="128" height="44" loading="lazy" decoding="async" alt="LastPass"></div>
+            <div class="seller-card-header"><span class="product-label">Gestionnaire MDP</span><span class="seller-card-brand-name">LastPass</span></div>
             <p class="seller-feature">Essai gratuit de 30 jours</p>
             <ul class="seller-features"><li>Premium : 2,90 € par mois, facturé annuellement</li><li>Families : 3,90 € par mois pour 6 comptes</li><li>Formule Free sur un seul type d’appareil</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
@@ -505,7 +504,7 @@ tbody tr:hover{background:#F6F8FA}
       <div class="home-category-panel" id="panel-backup" role="tabpanel" aria-labelledby="tab-backup" hidden>
         <div class="best-sellers-grid">
           <a href="https://zmgig.com/g/b2bp0q8e0l7c685e2c99ce230d48cb611901adfd/?subid=protondrive-cyberbalise" target="_blank" rel="sponsored noopener noreferrer" class="best-seller-card">
-            <div class="seller-card-header"><span class="product-label">Sauvegarde cloud</span><img class="seller-card-brand-logo" src="/assets/img/provider-logos/proton-drive-logo-light.svg" width="142" height="24" loading="lazy" decoding="async" alt="Proton Drive"></div>
+            <div class="seller-card-header"><span class="product-label">Sauvegarde cloud</span><span class="seller-card-brand-name">Proton Drive</span></div>
             <p class="seller-feature">−60 % sur Drive Plus — 200 Go</p>
             <ul class="seller-features"><li>1,99 €/mois, soit 23,88 € la première année</li><li>Puis 47,88 €/an · chiffrement de bout en bout</li><li>Versions sur 10 ans · garantie 30 jours</li></ul><span class="seller-card-cta">En savoir plus →</span>
           </a>
@@ -539,115 +538,115 @@ tbody tr:hover{background:#F6F8FA}
       <a class="acard ccard" href="/actualites/hackers-nord-coreens-cryptomonnaies/">
           <span class="cat">Cybercriminalité · Dossier spécial</span>
           <h3>Pourquoi les pirates nord-coréens sont-ils parmi les plus redoutés du monde ?</h3>
-          <div class="guide-excerpt"><p>Vols de cryptomonnaies, faux recrutements et infiltration d’entreprises : comprendre les méthodes et leurs limites.</p><img src="/assets/img/dossier-hackers-coree-nord-kim.jpg" width="674" height="455" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Vols de cryptomonnaies, faux recrutements et infiltration d’entreprises : comprendre les méthodes et leurs limites.</p><picture class="seo-picture"><source srcset="/assets/img/dossier-hackers-coree-nord-kim.webp" type="image/webp"><img src="/assets/img/dossier-hackers-coree-nord-kim.jpg" width="674" height="455" loading="lazy" decoding="async" alt=""></picture></div>
           <span class="cmore">Lire le dossier →</span>
       </a>
       <a class="acard ccard" href="/actualites/oiseaux-capteurs-surveillance/">
           <span class="cat">Surveillance · Décryptage</span>
           <h3>Pigeons télécommandés, fous de Bassan espions : quand les oiseaux deviennent des capteurs volants</h3>
-          <div class="guide-excerpt"><p>Des pigeons équipés d’implants aux oiseaux marins suivis par les chercheurs : deux usages du vivant à distinguer.</p><img src="/assets/img/actualite-pigeon-vol.jpg" width="1280" height="853" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Des pigeons équipés d’implants aux oiseaux marins suivis par les chercheurs : deux usages du vivant à distinguer.</p><picture class="seo-picture"><source srcset="/assets/img/actualite-pigeon-vol.webp" type="image/webp"><img src="/assets/img/actualite-pigeon-vol.jpg" width="1280" height="853" loading="lazy" decoding="async" alt=""></picture></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/ingerence-russe-presidentielle-2027/">
           <span class="cat">Ingérences numériques · Dossier spécial</span>
           <h3>Est-ce que la Russie influence vraiment la politique française ?</h3>
-          <div class="guide-excerpt"><p>Faux médias, piratages et réseaux de diffusion : comprendre les opérations documentées et leurs limites.</p><img src="/assets/img/dossier-ingerence-russie-election.jpg" width="1500" height="750" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Faux médias, piratages et réseaux de diffusion : comprendre les opérations documentées et leurs limites.</p><picture class="seo-picture"><source srcset="/assets/img/dossier-ingerence-russie-election.webp" type="image/webp"><img src="/assets/img/dossier-ingerence-russie-election.jpg" width="1500" height="750" loading="lazy" decoding="async" alt=""></picture></div>
           <span class="cmore">Lire le dossier →</span>
       </a>
       <a class="acard ccard" href="/actualites/commission-europeenne-meta-publicites-arnaques-dsa/">
           <span class="cat">Arnaques en ligne · Décryptage</span>
           <h3>Publicités arnaques : la Commission européenne accuse Meta d’enfreindre le DSA</h3>
-          <div class="guide-excerpt"><p>Millions d’annonces frauduleuses, deepfakes de personnalités : ce que Bruxelles reproche à Meta et les bons réflexes.</p><img src="/assets/img/actualite-meta-dsa-publicites-arnaques.jpg" width="1200" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Millions d’annonces frauduleuses, deepfakes de personnalités : ce que Bruxelles reproche à Meta et les bons réflexes.</p><picture class="seo-picture"><source srcset="/assets/img/actualite-meta-dsa-publicites-arnaques.webp" type="image/webp"><img src="/assets/img/actualite-meta-dsa-publicites-arnaques.jpg" width="1200" height="800" loading="lazy" decoding="async" alt=""></picture></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/faux-aumonier-ia-lyon-confidences/">
           <span class="cat">Intelligence artificielle · Décryptage</span>
           <h3>Faux aumônier de Lyon : une IA a fait raconter leurs deuils à des internautes</h3>
-          <div class="guide-excerpt"><p>Un prêtre de 94 ans fabriqué par IA a poussé des internautes à confier la mort d’un proche : les faits et les signaux d’alerte.</p><img src="/assets/img/actualite-faux-aumonier-ia-lyon.jpg" width="1200" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Un prêtre de 94 ans fabriqué par IA a poussé des internautes à confier la mort d’un proche : les faits et les signaux d’alerte.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/java4shell-faille-java-correctifs/">
           <span class="cat">Cybersécurité · Décryptage</span>
           <h3>Java4Shell : la faille Java qui oblige le monde entier à se mettre à jour</h3>
-          <div class="guide-excerpt"><p>Une faille critique de Java, trouvée avec l’aide de l’IA, déclenche une course aux correctifs : les faits et les bons réflexes.</p><img src="/assets/img/actualite-java4shell-faille-java.jpg" width="1200" height="800" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Une faille critique de Java, trouvée avec l’aide de l’IA, déclenche une course aux correctifs : les faits et les bons réflexes.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/hot-com-donnees-exposees/">
           <span class="cat">Vie privée · Décryptage</span>
           <h3>HOT.com : coordonnées et recherches exposées</h3>
-          <div class="guide-excerpt"><p>Des données de prestataires et des traces de navigation exposées : les faits et les réflexes utiles.</p><img src="/assets/img/actualite-hot-com-vie-privee.jpg" width="1279" height="853" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Des données de prestataires et des traces de navigation exposées : les faits et les réflexes utiles.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/nordpass-top-200-mots-de-passe-2026/">
           <span class="cat">Cybersécurité · Décryptage</span>
           <h3>« 123456 » toujours n°1 : ce que révèle le classement 2026 des mots de passe</h3>
-          <div class="guide-excerpt"><p>Ce que les fuites révèlent sur nos habitudes, et comment mieux protéger vos comptes.</p><img src="/assets/img/actualite-nordpass-mots-de-passe-2026.jpg" width="580" height="320" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Ce que les fuites révèlent sur nos habitudes, et comment mieux protéger vos comptes.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/arcticrat-malware-android-ia-sms-bancaires/">
           <span class="cat">Cybercriminalité · Décryptage</span>
           <h3>ArcticRAT : le malware Android qui confie vos SMS bancaires à une IA</h3>
-          <div class="guide-excerpt"><p>Une IA trie les SMS déjà volés : ce que l’on sait et comment se protéger.</p><img src="/assets/img/actualite-arcticrat-android.jpg" width="1280" height="853" loading="lazy" decoding="async" alt=""></div>
+          <div class="guide-excerpt"><p>Une IA trie les SMS déjà volés : ce que l’on sait et comment se protéger.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/france-puissance-cyber/">
           <span class="cat">Dossier spécial · Géopolitique</span>
           <h3>La France est-elle une puissance cyber ?</h3>
-          <div class="guide-excerpt"><p>4 milliards d’euros, 3 500 cybercombattants, une doctrine offensive, mais des fuites en série et NIS 2 en retard : la radiographie.</p><img src="/assets/img/dossier-france-puissance-cyber.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Militaires français et canadiens devant des ordinateurs portables lors d’un exercice de cyberopérations en avril 2026."></div>
+          <div class="guide-excerpt"><p>4 milliards d’euros, 3 500 cybercombattants, une doctrine offensive, mais des fuites en série et NIS 2 en retard : la radiographie.</p></div>
           <span class="cmore">Lire le dossier →</span>
       </a>
       <a class="acard ccard" href="/actualites/frigos-pirates-europe-cyberattaque/">
           <span class="cat">Cybersécurité · Décryptage</span>
           <h3>Congélateurs à 50 °C : les hackers prorusses à l’assaut des frigos européens</h3>
-          <div class="guide-excerpt"><p>Frigos de supermarchés poussés à 50 °C : revendications non vérifiées, mais 13 000 systèmes de froid restent exposés sur Internet.</p><img src="/assets/img/actualite-frigos-surgeles.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Rayon de surgelés d’un supermarché, avec des bacs congélateurs marqués « Surgelés »."></div>
+          <div class="guide-excerpt"><p>Frigos de supermarchés poussés à 50 °C : revendications non vérifiées, mais 13 000 systèmes de froid restent exposés sur Internet.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/macron-telegram-messagerie/">
           <span class="cat">Tribune · Cybersécurité</span>
           <h3>Macron sur Telegram&nbsp;: vous êtes sérieux&nbsp;?</h3>
-          <div class="guide-excerpt"><p>Deux ans d’échanges du président sur une messagerie que l’État a écartée dès 2018 : pourquoi Telegram ne protège pas des échanges sensibles.</p><img src="/assets/img/actualite-macron-telegram.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Icône de l’application Telegram sur l’écran d’un smartphone."></div>
+          <div class="guide-excerpt"><p>Deux ans d’échanges du président sur une messagerie que l’État a écartée dès 2018 : pourquoi Telegram ne protège pas des échanges sensibles.</p></div>
           <span class="cmore">Lire la tribune →</span>
       </a>
       <a class="acard ccard" href="/actualites/pirater-telephone-particulier/">
           <span class="cat">Dossier spécial · Grand public</span>
           <h3>Pirater le téléphone d’un particulier : mission impossible ou jeu d’enfant ?</h3>
-          <div class="guide-excerpt"><p>Spyware d’État, faux SMS, stalkerware, SIM swapping : qui peut vraiment pirater votre téléphone, et comment s’en protéger.</p><img src="/assets/img/actualite-pirater-telephone-particulier.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Une main tient un smartphone et touche l’écran."></div>
+          <div class="guide-excerpt"><p>Spyware d’État, faux SMS, stalkerware, SIM swapping : qui peut vraiment pirater votre téléphone, et comment s’en protéger.</p></div>
           <span class="cmore">Lire le dossier →</span>
       </a>
       <a class="acard ccard" href="/actualites/cortege-application-manifestations-etudiantes/">
           <span class="cat">Vie privée · Application</span>
           <h3>Un père développe une application pour protéger son fils dans les manifestations étudiantes</h3>
-          <div class="guide-excerpt"><p>Neru, de Montpellier, a lancé Cortège, une application web libre pour signaler en temps réel la situation aux abords des lycées.</p><img src="/assets/img/actualite-cortege-lycee-louis-le-grand.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Lycéenne tenant un mégaphone devant le lycée Louis-le-Grand, à Paris ; les visages sont masqués."></div>
+          <div class="guide-excerpt"><p>Neru, de Montpellier, a lancé Cortège, une application web libre pour signaler en temps réel la situation aux abords des lycées.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/espionnage-telephones-services-renseignement/">
           <span class="cat">Dossier spécial · Renseignement &amp; cyber</span>
           <h3>Comment les services de renseignement écoutent les téléphones</h3>
-          <div class="guide-excerpt"><p>SS7, faux relais, câbles sous-marins, spyware zero-click : les techniques documentées et les bons réflexes.</p><img src="/assets/img/dossier-espionnage-telephones-nsa.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Siège de la National Security Agency, à Fort Meade, de nuit."></div>
+          <div class="guide-excerpt"><p>SS7, faux relais, câbles sous-marins, spyware zero-click : les techniques documentées et les bons réflexes.</p></div>
           <span class="cmore">Lire le dossier →</span>
       </a>
       <a class="acard ccard" href="/actualites/chimeraz-donnees-partis-politiques/">
           <span class="cat">Cybercriminalité · Décryptage</span>
           <h3>Un pirate met en vente et en ligne des données liées à trois partis politiques français</h3>
-          <div class="guide-excerpt"><p>Chimeraz annonce des fichiers liés à Renaissance, LFI et au PCF. Des volumes revendiqués par le vendeur, non confirmés.</p><img src="/assets/img/actualite-chimeraz-assemblee-nationale.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Façade de l’Assemblée nationale, à Paris."></div>
+          <div class="guide-excerpt"><p>Chimeraz annonce des fichiers liés à Renaissance, LFI et au PCF. Des volumes revendiqués par le vendeur, non confirmés.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/hisense-whitearmor-rancongiciel/">
           <span class="cat">Cybercriminalité · Décryptage</span>
           <h3>Hisense visé par un rançongiciel : 19 Go de données revendiqués, 5 millions de dollars exigés</h3>
-          <div class="guide-excerpt"><p>WhiteArmor revendique des archives de garantie. Une exfiltration non confirmée et des montants de rançon divergents.</p><img src="/assets/img/actualite-hisense-centre.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Centre de recherche et développement Hisense."></div>
+          <div class="guide-excerpt"><p>WhiteArmor revendique des archives de garantie. Une exfiltration non confirmée et des montants de rançon divergents.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/kushner-iphone-espionnage/">
           <span class="cat">Géopolitique · Décryptage</span>
           <h3>Le téléphone de Jared Kushner espionné par les Russes, puis par les Néerlandais ? Ce qu&#x27;affirme un livre, ce qu&#x27;il dément</h3>
-          <div class="guide-excerpt"><p>Un livre affirme que son téléphone a été espionné. L’intéressé dément : allégations, réactions et incertitudes.</p><img src="/assets/img/actualite-kushner-photo.jpg" width="320" height="320" loading="lazy" decoding="async" alt="Jared Kushner, photographié en juin 2025."></div>
+          <div class="guide-excerpt"><p>Un livre affirme que son téléphone a été espionné. L’intéressé dément : allégations, réactions et incertitudes.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       <a class="acard ccard" href="/actualites/televiseurs-connectes-vizio-donnees-personnelles/">
           <span class="cat">Vie privée · Objets connectés</span>
           <h3>Télés connectées : l’affaire Vizio, ou pourquoi il faut vider son vieil écran avant de le céder</h3>
-          <div class="guide-excerpt"><p>Retour sur la sanction de 2017 et les bons gestes avant de céder un téléviseur connecté.</p><img src="/assets/img/actualite-vizio-logo.svg" width="890" height="200" loading="lazy" decoding="async" alt="Logo de Vizio"></div>
+          <div class="guide-excerpt"><p>Retour sur la sanction de 2017 et les bons gestes avant de céder un téléviseur connecté.</p></div>
           <span class="cmore">Lire le décryptage →</span>
       </a>
       </div><button class="slider-side" type="button" data-dir="1" aria-label="Actualité suivante">›</button></div><div class="slider-dots"></div>
@@ -657,9 +656,9 @@ tbody tr:hover{background:#F6F8FA}
   <section class="hsec comparisons-section" style="background:#F6D8CC">
     <div class="wrap"><div class="hsec-head"><div><span class="kicker">Choisir ses protections</span><h2>Tous vos comparatifs</h2></div></div>
       <div class="slider-shell"><button class="slider-side" type="button" data-dir="-1" aria-label="Précédent">‹</button><div class="slider">
-        <a class="acard ccard" data-audience="Particuliers" href="/offres/vpn/"><span class="cat">COMPARATIF</span><h3>Comparatif VPN</h3><div class="compare-excerpt"><p>Choisir par usage, pas par marketing — avec la méthode en 5 critères.</p><img src="/assets/img/comparatif-vpn-card.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le comparatif →</span></a>
-        <a class="acard ccard" data-audience="Particuliers" href="/offres/antivirus/"><span class="cat">COMPARATIF</span><h3>Comparatif Antivirus</h3><div class="compare-excerpt"><p>Particulier, famille, multi-appareils : prix par an et alternatives gratuites.</p><img src="/assets/img/comparatif-antivirus-card.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le comparatif →</span></a>
-        <a class="acard ccard" data-audience="both" href="/offres/gestionnaires-mots-de-passe/"><span class="cat">COMPARATIF</span><h3>Gestionnaires de mots de passe</h3><div class="compare-excerpt"><p>Sécurité, partage familial, prix : le premier outil à installer.</p><img src="/assets/img/comparatif-mots-de-passe-card.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le comparatif →</span></a>
+        <a class="acard ccard" data-audience="Particuliers" href="/offres/vpn/"><span class="cat">COMPARATIF</span><h3>Comparatif VPN</h3><div class="compare-excerpt"><p>Choisir par usage, pas par marketing — avec la méthode en 5 critères.</p></div><span class="cmore">Lire le comparatif →</span></a>
+        <a class="acard ccard" data-audience="Particuliers" href="/offres/antivirus/"><span class="cat">COMPARATIF</span><h3>Comparatif Antivirus</h3><div class="compare-excerpt"><p>Particulier, famille, multi-appareils : prix par an et alternatives gratuites.</p></div><span class="cmore">Lire le comparatif →</span></a>
+        <a class="acard ccard" data-audience="both" href="/offres/gestionnaires-mots-de-passe/"><span class="cat">COMPARATIF</span><h3>Gestionnaires de mots de passe</h3><div class="compare-excerpt"><p>Sécurité, partage familial, prix : le premier outil à installer.</p></div><span class="cmore">Lire le comparatif →</span></a>
         
       </div><button class="slider-side" type="button" data-dir="1" aria-label="Suivant">›</button></div><div class="slider-dots"></div>
     </div>
@@ -668,47 +667,47 @@ tbody tr:hover{background:#F6F8FA}
   <section class="hsec guides-section">
     <div class="wrap"><div class="hsec-head"><div><span class="kicker">Explorer</span><h2>Tous vos guides</h2></div></div>
       <div class="slider-shell"><button class="slider-side" type="button" data-dir="-1" aria-label="Précédent">‹</button><div class="slider" data-audience-filter="guides">
-        <a class="acard ccard" data-audience="Particuliers" data-default="true" href="/particuliers/menaces/phishing-hameconnage/"><span class="cat">GUIDE</span><h3>Phishing et hameçonnage</h3><div class="guide-excerpt"><p>Les signaux qui ne trompent plus en 2026 — et les trois drapeaux rouges universels.</p><img src="/assets/img/phishing-card.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Particuliers" href="/particuliers/victime/"><span class="cat">FICHES RÉFLEXES</span><h3>J’ai été victime : que faire ?</h3><div class="guide-excerpt"><p>Compte piraté, carte débitée, rançongiciel, chantage : les bons réflexes pas à pas.</p><img src="/assets/img/guide-victime.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Particuliers" data-default="true" href="/particuliers/comptes/double-authentification-et-passkeys/"><span class="cat">GUIDE</span><h3>2FA et passkeys, simplement</h3><div class="guide-excerpt"><p>Quelle méthode choisir, où l’activer en premier, et pourquoi les passkeys tuent le phishing.</p><img src="/assets/img/guide-2fa.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Professionnels" data-default="true" href="/pro/fondamentaux/mesures-essentielles/"><span class="cat">GUIDE</span><h3>Les mesures essentielles</h3><div class="guide-excerpt"><p>Dix mesures de cybersécurité à coût nul ou faible pour une TPE-PME.</p><img src="/assets/img/guide-mesures.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Particuliers" href="/particuliers/comptes/mot-de-passe-robuste/"><span class="cat">GUIDE</span><h3>Créer un mot de passe robuste</h3><div class="guide-excerpt"><p>La longueur bat la complexité : une méthode solide et facile à retenir.</p><img src="/assets/img/guide-mot-de-passe.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Professionnels" data-default="true" href="/pro/incident/premieres-actions/"><span class="cat">FICHE RÉFLEXE</span><h3>Les 6 premières actions en cas d’attaque</h3><div class="guide-excerpt"><p>Les gestes à faire dans l’ordre pour limiter les dégâts et préserver les preuves.</p><img src="/assets/img/guide-incident.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Professionnels" href="/pro/menaces/rancongiciel-extorsion/"><span class="cat">GUIDE</span><h3>Rançongiciel et extorsion</h3><div class="guide-excerpt"><p>Comprendre la menace, protéger l’activité et savoir quoi faire le jour de l’attaque.</p><img src="/assets/img/guide-rancongiciel.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
-        <a class="acard ccard" data-audience="Professionnels" href="/pro/sensibilisation/role-du-dirigeant/"><span class="cat">GUIDE</span><h3>Le rôle du dirigeant</h3><div class="guide-excerpt"><p>Piloter la sécurité, montrer l’exemple et décider des priorités sans être technicien.</p><img src="/assets/img/guide-dirigeant.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Particuliers" data-default="true" href="/particuliers/menaces/phishing-hameconnage/"><span class="cat">GUIDE</span><h3>Phishing et hameçonnage</h3><div class="guide-excerpt"><p>Les signaux qui ne trompent plus en 2026 — et les trois drapeaux rouges universels.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Particuliers" href="/particuliers/victime/"><span class="cat">FICHES RÉFLEXES</span><h3>J’ai été victime : que faire ?</h3><div class="guide-excerpt"><p>Compte piraté, carte débitée, rançongiciel, chantage : les bons réflexes pas à pas.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Particuliers" data-default="true" href="/particuliers/comptes/double-authentification-et-passkeys/"><span class="cat">GUIDE</span><h3>2FA et passkeys, simplement</h3><div class="guide-excerpt"><p>Quelle méthode choisir, où l’activer en premier, et pourquoi les passkeys tuent le phishing.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Professionnels" data-default="true" href="/pro/fondamentaux/mesures-essentielles/"><span class="cat">GUIDE</span><h3>Les mesures essentielles</h3><div class="guide-excerpt"><p>Dix mesures de cybersécurité à coût nul ou faible pour une TPE-PME.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Particuliers" href="/particuliers/comptes/mot-de-passe-robuste/"><span class="cat">GUIDE</span><h3>Créer un mot de passe robuste</h3><div class="guide-excerpt"><p>La longueur bat la complexité : une méthode solide et facile à retenir.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Professionnels" data-default="true" href="/pro/incident/premieres-actions/"><span class="cat">FICHE RÉFLEXE</span><h3>Les 6 premières actions en cas d’attaque</h3><div class="guide-excerpt"><p>Les gestes à faire dans l’ordre pour limiter les dégâts et préserver les preuves.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Professionnels" href="/pro/menaces/rancongiciel-extorsion/"><span class="cat">GUIDE</span><h3>Rançongiciel et extorsion</h3><div class="guide-excerpt"><p>Comprendre la menace, protéger l’activité et savoir quoi faire le jour de l’attaque.</p></div><span class="cmore">Lire le guide →</span></a>
+        <a class="acard ccard" data-audience="Professionnels" href="/pro/sensibilisation/role-du-dirigeant/"><span class="cat">GUIDE</span><h3>Le rôle du dirigeant</h3><div class="guide-excerpt"><p>Piloter la sécurité, montrer l’exemple et décider des priorités sans être technicien.</p></div><span class="cmore">Lire le guide →</span></a>
       </div><button class="slider-side" type="button" data-dir="1" aria-label="Suivant">›</button></div><div class="slider-dots"></div>
     </div>
   </section>
   <section class="hsec guides-section fiches-section">
     <div class="wrap"><div class="hsec-head"><div><span class="kicker">Agir pas à pas</span><h2>Toutes vos fiches pratiques</h2></div><a href="/guides/#fiches-pratiques">Voir toutes les fiches →</a></div>
       <div class="slider-shell"><button class="slider-side" type="button" data-dir="-1" aria-label="Fiche précédente">‹</button><div class="slider">
-        <a class="acard ccard" href="/particuliers/telephone-espionne-12-signes/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Téléphone espionné : 12 signes et les vérifications à faire</h3><div class="guide-excerpt"><p>Batterie, chaleur, appareils inconnus, renvois d’appel : 12 signes à relativiser et les vérifications pas à pas…</p><img src="/assets/img/editorial-particuliers-appareils-smartphone-et-tablette.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/faux-sms-banque-reconnaitre/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Faux SMS de banque : les reconnaître en quelques secondes</h3><div class="guide-excerpt"><p>Cinq vérifications rapides pour repérer un faux SMS de banque, exemples types, que faire du message, comment le…</p><img src="/assets/img/editorial-particuliers-menaces-arnaques-sms-et-appels.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/compte-pirate-7-premieres-actions/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Compte piraté : les 7 premières actions dans l’ordre</h3><div class="guide-excerpt"><p>Votre compte est piraté ? Voici les 7 premiers gestes, dans le bon ordre, pour reprendre la main, couper l’accès…</p><img src="/assets/img/editorial-particuliers-victime-compte-pirate.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/pro/rancongiciel-pme-48-premieres-heures/"><span class="cat">FICHE PRATIQUE · PROFESSIONNELS</span><h3>Rançongiciel dans une PME : le plan des 48 premières heures</h3><div class="guide-excerpt"><p>Qui fait quoi, dans quel ordre et ce qu’il ne faut surtout pas faire durant les 48 premières heures d’un…</p><img src="/assets/img/editorial-pro-menaces-rancongiciel-extorsion.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/pro/fraude-au-president-detecter/"><span class="cat">FICHE PRATIQUE · PROFESSIONNELS</span><h3>Fraude au président : détecter la demande avant le virement</h3><div class="guide-excerpt"><p>Faux dirigeant, faux fournisseur, faux RIB : les réflexes, la procédure de rappel et le script à donner à votre…</p><img src="/assets/img/editorial-pro-menaces-fraude-au-president.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/wifi-public-risques-protection/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Wi-Fi public : les 5 risques à connaître et comment s’en protéger</h3><div class="guide-excerpt"><p>Faux hotspot, portail piégé, réseau ouvert : les 5 risques du Wi-Fi public, ce que le VPN change ou non, et les…</p><img src="/assets/img/editorial-particuliers-appareils-wi-fi-domicile-et-public.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/double-authentification-2fa-guide/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>2FA : le guide pour activer la double authentification</h3><div class="guide-excerpt"><p>Activez la double authentification sans vous bloquer : méthodes comparées, ordre des comptes à protéger, codes de…</p><img src="/assets/img/editorial-particuliers-comptes-double-authentification-et-passkeys.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/box-internet-piratee-verifications/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Box internet piratée ? Les vérifications à faire, pas à pas</h3><div class="guide-excerpt"><p>Appareils inconnus, DNS modifié, redirections de ports, accès à distance : les contrôles concrets sur votre box…</p><img src="/assets/img/editorial-particuliers-appareils.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/faux-conseiller-bancaire/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Faux conseiller bancaire : l’appel qui vide les comptes</h3><div class="guide-excerpt"><p>Comment se déroule l’appel du faux conseiller bancaire, ce que votre banque ne demande jamais, comment raccrocher…</p><img src="/assets/img/editorial-particuliers-achats-fraude-aux-paiements.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/objets-connectes-8-reglages/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Objets connectés : 8 réglages de sécurité à faire dès l’installation</h3><div class="guide-excerpt"><p>Montre, TV, enceinte, caméra : les 8 réglages à faire dès l’installation (mot de passe, mises à jour, réseau…</p><img src="/assets/img/editorial-particuliers-appareils-objets-connectes.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/site-inconnu-verifier-avant-payer/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Site inconnu : 10 vérifications avant de payer</h3><div class="guide-excerpt"><p>Avant d’acheter sur un site que vous ne connaissez pas, passez ces 10 contrôles : identité du vendeur, prix, avis…</p><img src="/assets/img/editorial-particuliers-achats-acheter-en-ligne-securise.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/sim-swapping-bloquer/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>SIM swapping : repérer le vol de votre numéro et le bloquer</h3><div class="guide-excerpt"><p>Signes d’un SIM swapping, les actions à mener dans l’heure auprès de l’opérateur, de la banque et de vos comptes…</p><img src="/assets/img/editorial-particuliers-menaces-vol-didentite-numerique.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/mots-de-passe-gestion-simple/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Mots de passe : une gestion simple qui tient dans la durée</h3><div class="guide-excerpt"><p>Un système réaliste pour gérer vos mots de passe : trier vos comptes, choisir où les stocker, renouveler ce qui…</p><img src="/assets/img/editorial-particuliers-comptes-mot-de-passe-robuste.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/fausse-page-de-connexion-phishing/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Fausse page de connexion : repérer la copie, la parade en 3 gestes</h3><div class="guide-excerpt"><p>Comment repérer une fausse page de connexion, lire une adresse web sans se faire piéger, les 3 gestes qui…</p><img src="/assets/img/editorial-particuliers-menaces-phishing-hameconnage.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/sauvegarde-3-2-1-ce-soir/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Sauvegarde 3-2-1 : la méthode à mettre en place dès ce soir</h3><div class="guide-excerpt"><p>Mettez en place la règle 3-2-1 en une soirée : quoi sauvegarder, où, sur Windows, Mac, iPhone et Android, et…</p><img src="/assets/img/editorial-particuliers-appareils-sauvegardes-3-2-1.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/enfant-internet-reglages-par-age/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Enfant sur Internet : réglages de protection par âge (3-18 ans)</h3><div class="guide-excerpt"><p>Réglages de protection selon l’âge sur tablette, smartphone, console et box : menus iPhone, Android et Windows, et…</p><img src="/assets/img/editorial-particuliers-famille-controle-parental.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/piratage-compte-bancaire-remboursement/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Piratage de compte bancaire : signes, réflexe, remboursement</h3><div class="guide-excerpt"><p>Reconnaître un compte bancaire piraté, les gestes de la première heure, les preuves à garder, le délai pour…</p><img src="/assets/img/editorial-particuliers-victime-carte-bancaire-debitee.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/arnaques-cryptomonnaies-5-schemas/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Arnaques aux cryptos : 5 schémas fréquents et comment les repérer</h3><div class="guide-excerpt"><p>Fausse plateforme, romance, faux support, projet miracle, faux portefeuille : 5 schémas d’arnaque aux cryptos…</p><img src="/assets/img/editorial-particuliers-achats-cryptomonnaies-pieges.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/particuliers/donnees-telephone-couper-le-robinet/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Données du téléphone : qui les lit et comment les limiter</h3><div class="guide-excerpt"><p>Applications, publicité, comptes, opérateur : qui accède aux données de votre smartphone, les réglages iPhone et…</p><img src="/assets/img/editorial-particuliers-comptes-vie-privee-et-donnees-personnelles.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
-        <a class="acard ccard" href="/pro/incident-cyber-tpe-kit-de-crise/"><span class="cat">FICHE PRATIQUE · PROFESSIONNELS</span><h3>Incident cyber en TPE : le kit de crise du dirigeant prêt à l’emploi</h3><div class="guide-excerpt"><p>Un kit de crise à imprimer pour votre TPE : tableau « qui appelle qui », journal de crise à remplir et messages…</p><img src="/assets/img/editorial-pro-incident-plan-de-reponse.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/telephone-espionne-12-signes/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Téléphone espionné : 12 signes et les vérifications à faire</h3><div class="guide-excerpt"><p>Batterie, chaleur, appareils inconnus, renvois d’appel : 12 signes à relativiser et les vérifications pas à pas…</p><picture class="seo-picture"><source srcset="/assets/img/editorial-particuliers-appareils-smartphone-et-tablette.webp" type="image/webp"><img src="/assets/img/editorial-particuliers-appareils-smartphone-et-tablette.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></picture></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/faux-sms-banque-reconnaitre/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Faux SMS de banque : les reconnaître en quelques secondes</h3><div class="guide-excerpt"><p>Cinq vérifications rapides pour repérer un faux SMS de banque, exemples types, que faire du message, comment le…</p><picture class="seo-picture"><source srcset="/assets/img/editorial-particuliers-menaces-arnaques-sms-et-appels.webp" type="image/webp"><img src="/assets/img/editorial-particuliers-menaces-arnaques-sms-et-appels.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></picture></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/compte-pirate-7-premieres-actions/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Compte piraté : les 7 premières actions dans l’ordre</h3><div class="guide-excerpt"><p>Votre compte est piraté ? Voici les 7 premiers gestes, dans le bon ordre, pour reprendre la main, couper l’accès…</p><picture class="seo-picture"><source srcset="/assets/img/editorial-particuliers-victime-compte-pirate.webp" type="image/webp"><img src="/assets/img/editorial-particuliers-victime-compte-pirate.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></picture></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/pro/rancongiciel-pme-48-premieres-heures/"><span class="cat">FICHE PRATIQUE · PROFESSIONNELS</span><h3>Rançongiciel dans une PME : le plan des 48 premières heures</h3><div class="guide-excerpt"><p>Qui fait quoi, dans quel ordre et ce qu’il ne faut surtout pas faire durant les 48 premières heures d’un…</p><picture class="seo-picture"><source srcset="/assets/img/editorial-pro-menaces-rancongiciel-extorsion.webp" type="image/webp"><img src="/assets/img/editorial-pro-menaces-rancongiciel-extorsion.jpg" width="320" height="320" loading="lazy" decoding="async" alt=""></picture></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/pro/fraude-au-president-detecter/"><span class="cat">FICHE PRATIQUE · PROFESSIONNELS</span><h3>Fraude au président : détecter la demande avant le virement</h3><div class="guide-excerpt"><p>Faux dirigeant, faux fournisseur, faux RIB : les réflexes, la procédure de rappel et le script à donner à votre…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/wifi-public-risques-protection/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Wi-Fi public : les 5 risques à connaître et comment s’en protéger</h3><div class="guide-excerpt"><p>Faux hotspot, portail piégé, réseau ouvert : les 5 risques du Wi-Fi public, ce que le VPN change ou non, et les…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/double-authentification-2fa-guide/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>2FA : le guide pour activer la double authentification</h3><div class="guide-excerpt"><p>Activez la double authentification sans vous bloquer : méthodes comparées, ordre des comptes à protéger, codes de…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/box-internet-piratee-verifications/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Box internet piratée ? Les vérifications à faire, pas à pas</h3><div class="guide-excerpt"><p>Appareils inconnus, DNS modifié, redirections de ports, accès à distance : les contrôles concrets sur votre box…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/faux-conseiller-bancaire/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Faux conseiller bancaire : l’appel qui vide les comptes</h3><div class="guide-excerpt"><p>Comment se déroule l’appel du faux conseiller bancaire, ce que votre banque ne demande jamais, comment raccrocher…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/objets-connectes-8-reglages/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Objets connectés : 8 réglages de sécurité à faire dès l’installation</h3><div class="guide-excerpt"><p>Montre, TV, enceinte, caméra : les 8 réglages à faire dès l’installation (mot de passe, mises à jour, réseau…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/site-inconnu-verifier-avant-payer/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Site inconnu : 10 vérifications avant de payer</h3><div class="guide-excerpt"><p>Avant d’acheter sur un site que vous ne connaissez pas, passez ces 10 contrôles : identité du vendeur, prix, avis…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/sim-swapping-bloquer/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>SIM swapping : repérer le vol de votre numéro et le bloquer</h3><div class="guide-excerpt"><p>Signes d’un SIM swapping, les actions à mener dans l’heure auprès de l’opérateur, de la banque et de vos comptes…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/mots-de-passe-gestion-simple/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Mots de passe : une gestion simple qui tient dans la durée</h3><div class="guide-excerpt"><p>Un système réaliste pour gérer vos mots de passe : trier vos comptes, choisir où les stocker, renouveler ce qui…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/fausse-page-de-connexion-phishing/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Fausse page de connexion : repérer la copie, la parade en 3 gestes</h3><div class="guide-excerpt"><p>Comment repérer une fausse page de connexion, lire une adresse web sans se faire piéger, les 3 gestes qui…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/sauvegarde-3-2-1-ce-soir/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Sauvegarde 3-2-1 : la méthode à mettre en place dès ce soir</h3><div class="guide-excerpt"><p>Mettez en place la règle 3-2-1 en une soirée : quoi sauvegarder, où, sur Windows, Mac, iPhone et Android, et…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/enfant-internet-reglages-par-age/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Enfant sur Internet : réglages de protection par âge (3-18 ans)</h3><div class="guide-excerpt"><p>Réglages de protection selon l’âge sur tablette, smartphone, console et box : menus iPhone, Android et Windows, et…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/piratage-compte-bancaire-remboursement/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Piratage de compte bancaire : signes, réflexe, remboursement</h3><div class="guide-excerpt"><p>Reconnaître un compte bancaire piraté, les gestes de la première heure, les preuves à garder, le délai pour…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/arnaques-cryptomonnaies-5-schemas/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Arnaques aux cryptos : 5 schémas fréquents et comment les repérer</h3><div class="guide-excerpt"><p>Fausse plateforme, romance, faux support, projet miracle, faux portefeuille : 5 schémas d’arnaque aux cryptos…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/particuliers/donnees-telephone-couper-le-robinet/"><span class="cat">FICHE PRATIQUE · PARTICULIERS</span><h3>Données du téléphone : qui les lit et comment les limiter</h3><div class="guide-excerpt"><p>Applications, publicité, comptes, opérateur : qui accède aux données de votre smartphone, les réglages iPhone et…</p></div><span class="cmore">Lire la fiche →</span></a>
+        <a class="acard ccard" href="/pro/incident-cyber-tpe-kit-de-crise/"><span class="cat">FICHE PRATIQUE · PROFESSIONNELS</span><h3>Incident cyber en TPE : le kit de crise du dirigeant prêt à l’emploi</h3><div class="guide-excerpt"><p>Un kit de crise à imprimer pour votre TPE : tableau « qui appelle qui », journal de crise à remplir et messages…</p></div><span class="cmore">Lire la fiche →</span></a>
       </div><button class="slider-side" type="button" data-dir="1" aria-label="Fiche suivante">›</button></div><div class="slider-dots"></div>
     </div>
   </section>
     <section class="hsec"><div class="wrap"><div class="cta-band"><div><div class="kicker" style="color:#F5A085">Comparer avant de payer</div><h2>Des choix plus clairs pour votre sécurité.</h2><p>VPN, antivirus, gestionnaires de mots de passe : notre méthode de sélection, les limites de chacun, et les prix de renouvellement qu’on ne vous montre pas toujours.</p></div><div class="cta-band-market" aria-hidden="true"><svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="204" height="144" rx="22" fill="#EAF2F6"/><path d="M55 66h93v68H55z" fill="#fff" stroke="#C7D7E2" stroke-width="3"/><path d="M48 64 60 34h83l13 30H48Z" fill="#EF6947"/><path d="m60 34-5 30h21l5-30H60Zm42 0v30h21l-3-30h-18Zm21 0 3 30h21l-12-30h-12Z" fill="#fff"/><path d="M93 95h19v39H93z" fill="#DCE8EE"/><path d="M66 78h16v17H66zM122 78h16v17h-16z" fill="#B9D7E3"/><rect x="137" y="83" width="61" height="45" rx="12" fill="#16344E"/><path d="M153 96h29l-4 20h-21l-4-20Zm7 0a7 7 0 0 1 14 0" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="159" cy="121" r="3" fill="#EF6947"/><circle cx="176" cy="121" r="3" fill="#EF6947"/><circle cx="177" cy="42" r="19" fill="#49C995"/><path d="m168 42 6 6 12-13" stroke="#123B39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><a class="btn" href="/offres/">Voir les comparatifs</a></div></div></section>
   <section class="hsec fraud-promo-section">
     <div class="wrap"><a class="fraud-promo" href="/outils/detecteur-arnaque/">
-      <span class="fraud-promo-icon" aria-hidden="true"><img src="/assets/logo-brackets.svg" alt="" style="width: 38px; height: 38px;"></span>
+      <span class="fraud-promo-icon" aria-hidden="true"><img src="/assets/logo-brackets.svg" alt="" style="width: 38px; height: 38px;" width="64" height="64" loading="lazy"></span>
       <span class="fraud-promo-copy"><span class="kicker">Outil gratuit</span><h2>Un message vous semble suspect ?</h2><p>Collez un SMS ou déposez une capture : le détecteur repère les signaux d’arnaque directement dans votre navigateur.</p></span>
       <span class="fraud-promo-cta">Tester le détecteur <span aria-hidden="true">→</span></span>
     </a></div>
@@ -724,7 +723,7 @@ tbody tr:hover{background:#F6F8FA}
 </main>
 <footer class="site"><div class="wrap fsimple">
   <h4>Copyright <span class="brand"><span class="sr-only">CyberBalise</span><span aria-hidden="true">CYBER<span class="b-accent">BALISE</span></span></span> 2026</h4>
-  <ul><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="/lexique/">Lexique cyber</a></li><li><a href="/transparence-affiliation/">Notre modèle</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul>
+  <ul><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="/lexique/">Lexique cyber</a></li><li><a href="/transparence-affiliation/">Notre modèle</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/feed.xml">Flux RSS des actualités</a></li></ul>
 </div></footer>
 
 <script>

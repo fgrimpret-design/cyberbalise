@@ -123,9 +123,11 @@ function set_head_meta(string $src, string $title, string $desc): string {
         $src = preg_replace('~<title>.*?</title>~is', '<title>' . rx_val($t) . '</title>', $src, 1);
         $short = htmlspecialchars(preg_replace('~\s+—\s+' . preg_quote(cfg('site_name'), '~') . '$~u', '', $title), ENT_QUOTES, 'UTF-8');
         $src = preg_replace('~<meta property="og:title" content="[^"]*">~', '<meta property="og:title" content="' . rx_val($short) . '">', $src, 1);
+        $src = preg_replace('~<meta name="twitter:title" content="[^"]*">~', '<meta name="twitter:title" content="' . rx_val($short) . '">', $src, 1);
     }
     $src = preg_replace('~<meta name="description" content="[^"]*">~', '<meta name="description" content="' . rx_val($d) . '">', $src, 1);
     $src = preg_replace('~<meta property="og:description" content="[^"]*">~', '<meta property="og:description" content="' . rx_val($d) . '">', $src, 1);
+    $src = preg_replace('~<meta name="twitter:description" content="[^"]*">~', '<meta name="twitter:description" content="' . rx_val($d) . '">', $src, 1);
     return $src;
 }
 /** Titre affiché (H1), chapô et date « Mise à jour » de l'en-tête de page. */
@@ -389,11 +391,54 @@ function build_sitemap(): int {
     $x .= "</urlset>\n";
     write_atomic(SITE_ROOT . '/sitemap.xml', $x);
     save_settings(['sitemap_last' => time()]);
+    build_feed();
     return $n;
 }
 
+function build_feed(): int {
+    $articles = [];
+    foreach (scan_html(SITE_ROOT) as $f) {
+        if (!str_starts_with($f, 'actualites/') || $f === 'actualites/index.html') continue;
+        $src = (string)file_get_contents(site_path($f));
+        if (str_contains($src, CB_CONSTRUCTION)) continue;
+        if (!preg_match('~<meta\s+property=["\']article:published_time["\']\s+content=["\'](\d{4}-\d{2}-\d{2})["\']~i', $src, $date)) continue;
+        if (!preg_match('~<link\s+rel=["\']canonical["\']\s+href=["\'](https://[^"\']+)["\']~i', $src, $canonical)) continue;
+        $title = page_title($src);
+        $description = page_desc($src);
+        if ($title === '' || $description === '') continue;
+        try {
+            $published = new DateTimeImmutable($date[1] . 'T00:00:00+00:00');
+        } catch (Exception $e) {
+            throw new RuntimeException("Date de publication invalide dans $f.", 0, $e);
+        }
+        $articles[] = [
+            'date' => $published,
+            'title' => $title,
+            'url' => $canonical[1],
+            'description' => $description,
+        ];
+    }
+    usort($articles, fn(array $a, array $b) => $b['date']->getTimestamp() <=> $a['date']->getTimestamp());
+    $articles = array_slice($articles, 0, 20);
+    $escape = fn(string $value): string => htmlspecialchars($value, ENT_XML1 | ENT_QUOTES, 'UTF-8');
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<rss version="2.0"><channel>';
+    $xml .= '<title>CyberBalise — Actualités</title><link>' . $escape(rtrim(cfg('site_url'), '/') . '/actualites/') . '</link>';
+    $xml .= '<description>Les dernières actualités et analyses de cybersécurité de CyberBalise.</description>';
+    $xml .= '<language>fr-FR</language><lastBuildDate>' . gmdate(DATE_RSS) . '</lastBuildDate>';
+    foreach ($articles as $article) {
+        $xml .= '<item><title>' . $escape($article['title']) . '</title>';
+        $xml .= '<link>' . $escape($article['url']) . '</link>';
+        $xml .= '<pubDate>' . $article['date']->format(DATE_RSS) . '</pubDate>';
+        $xml .= '<description>' . $escape($article['description']) . '</description>';
+        $xml .= '<guid isPermaLink="true">' . $escape($article['url']) . '</guid></item>';
+    }
+    $xml .= '</channel></rss>' . "\n";
+    if (!write_atomic(SITE_ROOT . '/feed.xml', $xml)) throw new RuntimeException('Impossible d’écrire le flux RSS.');
+    return count($articles);
+}
+
 /* ---------- Modèle de nouvelle page ---------- */
-function crumbs_html(string $f): string {
+function crumbs_html(string $f, string $title): string {
     $h = '<a href="/">Accueil</a>';
     $parts = explode('/', $f); array_pop($parts); array_pop($parts);
     $acc = '';
@@ -402,7 +447,31 @@ function crumbs_html(string $f): string {
         $pf = $acc . 'index.html';
         if (is_file(site_path($pf))) $h .= ' › <a href="' . e(page_url_path($pf)) . '">' . e(page_h1((string)file_get_contents(site_path($pf))) ?: $seg) . '</a>';
     }
-    return $h;
+    return $h . ' › <span aria-current="page">' . e($title) . '</span>';
+}
+function crumbs_schema_json(string $f, string $title): string {
+    $items = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Accueil', 'item' => rtrim(cfg('site_url'), '/') . '/']];
+    $parts = explode('/', $f); array_pop($parts); array_pop($parts);
+    $acc = '';
+    foreach ($parts as $seg) {
+        $acc .= $seg . '/';
+        $pf = $acc . 'index.html';
+        if (!is_file(site_path($pf))) continue;
+        $items[] = [
+            '@type' => 'ListItem',
+            'position' => count($items) + 1,
+            'name' => page_h1((string)file_get_contents(site_path($pf))) ?: $seg,
+            'item' => rtrim(cfg('site_url'), '/') . page_url_path($pf),
+        ];
+    }
+    $items[] = ['@type' => 'ListItem', 'position' => count($items) + 1, 'name' => $title];
+    $graph = [
+        ['@type' => 'WebPage', '@id' => rtrim(cfg('site_url'), '/') . page_url_path($f) . '#webpage', 'url' => rtrim(cfg('site_url'), '/') . page_url_path($f), 'name' => $title, 'inLanguage' => 'fr-FR'],
+        ['@type' => 'BreadcrumbList', 'itemListElement' => $items],
+    ];
+    $json = json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+    if ($json === false) throw new RuntimeException('Impossible de créer les données structurées du fil d’Ariane.');
+    return $json;
 }
 function new_page_source(string $f, string $title, string $desc, string $lead, string $aud, string $content): string {
     $tpl = (string)file_get_contents(BO_DIR . '/templates/page-modele.html');
@@ -412,7 +481,8 @@ function new_page_source(string $f, string $title, string $desc, string $lead, s
         '{{DESCRIPTION}}' => e($desc),
         '{{CHAPO}}' => e($lead),
         '{{URL}}' => e(rtrim(cfg('site_url'), '/') . page_url_path($f)),
-        '{{FIL}}' => crumbs_html($f),
+        '{{FIL}}' => crumbs_html($f, $title),
+        '{{SCHEMA_PAGE}}' => crumbs_schema_json($f, $title),
         '{{PUBLIC}}' => '',
         '{{DATE}}' => fr_month_year(),
         '{{CONTENU}}' => $content,

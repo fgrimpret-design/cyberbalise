@@ -279,8 +279,9 @@ tbody tr:hover{background:#F6F8FA}
 <meta name="mitgo-verification" content="ca64a633-dbfa-410b-9ed3-35613074ebdb" />
 <link rel="stylesheet" href="/assets/cookie-consent.css">
 <link rel="stylesheet" href="/assets/site-footer.css?v=20261117">
-<link rel="stylesheet" href="/assets/seo-breadcrumb.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cyberbalise.fr/"},{"@type":"ListItem","position":2,"name":"Outils interactifs","item":"https://cyberbalise.fr/outils/"},{"@type":"ListItem","position":3,"name":"Checklist personnalisée"}]},{"@type":"WebPage","@id":"https://cyberbalise.fr/outils/checklist-personnalisee/#webpage","url":"https://cyberbalise.fr/outils/checklist-personnalisee/","name":"Checklist personnalisée","inLanguage":"fr-FR"}]}</script>
+<link rel="stylesheet" href="/assets/seo-breadcrumb.css"><link rel="alternate" type="application/rss+xml" title="CyberBalise — Actualités" href="https://cyberbalise.fr/feed.xml">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://cyberbalise.fr/"},{"@type":"ListItem","position":2,"name":"Outils interactifs","item":"https://cyberbalise.fr/outils/"},{"@type":"ListItem","position":3,"name":"Checklist personnalisée"}]},{"@type":"WebPage","@id":"https://cyberbalise.fr/outils/checklist-personnalisee/#webpage","url":"https://cyberbalise.fr/outils/checklist-personnalisee/","name":"Checklist personnalisée","inLanguage":"fr-FR","description":"Indiquez votre profil (particulier, professionnel, famille) et obtenez un plan d'action priorisé."},{"@type":"WebApplication","@id":"https://cyberbalise.fr/outils/checklist-personnalisee/#application","name":"Checklist personnalisée","url":"https://cyberbalise.fr/outils/checklist-personnalisee/","description":"Indiquez votre profil (particulier, professionnel, famille) et obtenez un plan d'action priorisé.","applicationCategory":"SecurityApplication","isAccessibleForFree":true,"provider":{"@id":"https://cyberbalise.fr/#organization"}}]}</script>
 </head><body>
 <header class="site"><div class="wrap">
   <a class="logo" href="/" aria-label="CyberBalise"><span class="logo-text"><img class="logo-img" src="/assets/img/logo-cyberbalise-header.png?v=20261103" width="760" height="125" alt="CyberBalise" decoding="async"><span class="logo-baseline">Actualités, Guides, Comparatifs</span></span></a>
@@ -294,7 +295,7 @@ tbody tr:hover{background:#F6F8FA}
 <div class="kicker" style="color:#F5A085;margin-top:18px">Outil interactif</div>
 <h1>Checklist personnalisée</h1><p class="lead">Indiquez votre profil (particulier, professionnel, famille) et obtenez un plan d'action priorisé.</p>
 <div class="meta"> <span class="date">Mise à jour : Octobre 2026</span></div>
-</div><img class="pagehead-photo" src="/assets/img/editorial-outils-checklist-personnalisee.jpg" width="640" height="480" loading="eager" decoding="async" alt="" aria-hidden="true"></div>
+</div><picture class="seo-picture"><source srcset="/assets/img/editorial-outils-checklist-personnalisee.webp" type="image/webp"><img class="pagehead-photo" src="/assets/img/editorial-outils-checklist-personnalisee.jpg" width="640" height="480" loading="eager" decoding="async" alt="" aria-hidden="true"></picture></div>
   <div class="home-refresh"><section class="hsec best-sellers-section" id="best-sellers-top">
     <div class="wrap">
       <div class="hsec-head">
@@ -520,7 +521,7 @@ tbody tr:hover{background:#F6F8FA}
   };
   Object.keys(P).forEach(function(key){
     var p = P[key], b = document.createElement('button'); b.type='button'; b.className='ck-prof';
-    b.innerHTML = '<img class="ck-prof-image" src="' + profilePhotos[p.label] + '" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="ico">' + p.items.length + ' questions</span><strong>' + esc(p.label) + '</strong><span>' + esc(p.desc) + '</span>';
+    b.innerHTML = '<img class="ck-prof-image" src="' + profilePhotos[p.label] + '" width="640" height="480" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="ico">' + p.items.length + ' questions</span><strong>' + esc(p.label) + '</strong><span>' + esc(p.desc) + '</span>';
     b.addEventListener('click', function(){ start(key); });
     el('ck-profiles').appendChild(b);
   });
@@ -582,7 +583,7 @@ tbody tr:hover{background:#F6F8FA}
 <!-- CB-CONTENU:FIN --><div class="see-also" id="also"></div></article></div></main>
 <footer class="site"><div class="wrap fsimple">
   <h4>Copyright <span class="brand"><span class="sr-only">CyberBalise</span><span aria-hidden="true">CYBER<span class="b-accent">BALISE</span></span></span> 2026</h4>
-  <ul><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="/lexique/">Lexique cyber</a></li><li><a href="/transparence-affiliation/">Notre modèle</a></li><li><a href="/mentions-legales/">Mentions légales</a></li></ul>
+  <ul><li><a href="/a-propos/">À propos</a></li><li><a href="/contact/">Contact</a></li><li><a href="/lexique/">Lexique cyber</a></li><li><a href="/transparence-affiliation/">Notre modèle</a></li><li><a href="/mentions-legales/">Mentions légales</a></li><li><a href="/feed.xml">Flux RSS des actualités</a></li></ul>
 </div></footer>
 
 <script>
