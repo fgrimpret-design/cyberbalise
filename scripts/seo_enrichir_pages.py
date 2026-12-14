@@ -16,6 +16,31 @@ ESPACE_SCHEMA = "https://schema.org"
 AUTEUR = "La Rédaction CyberBalise"
 IMAGE_DEFAUT = BASE + "/assets/img/og-default-cyberbalise.jpg"
 CSS_FIL = "/assets/seo-breadcrumb.css"
+URL_FLUX = BASE + "/feed.xml"
+RUBRIQUES_COMPARATIFS = {
+    "/offres/",
+    "/offres/antivirus/",
+    "/offres/gestionnaires-mots-de-passe/",
+    "/offres/sauvegardes-cloud/",
+    "/offres/vpn/",
+}
+LIBELLES_FILS = {
+    "/actualites/": "Actualités",
+    "/offres/": "Comparatifs",
+    "/offres/antivirus/": "Antivirus",
+    "/offres/gestionnaires-mots-de-passe/": "Gestionnaires de mots de passe",
+    "/offres/sauvegardes-cloud/": "Sauvegardes cloud",
+    "/offres/vpn/": "VPN",
+    "/particuliers/": "Particuliers",
+    "/pro/": "Professionnels",
+}
+OUTILS_WEB = {
+    "/outils/checklist-personnalisee/",
+    "/outils/detecteur-arnaque/",
+    "/outils/indice-usurpabilite/",
+    "/outils/quiz-niveau-cyber/",
+    "/outils/verificateur-mot-de-passe/",
+}
 
 
 def texte_balise(source, nom):
@@ -30,16 +55,12 @@ def texte_balise(source, nom):
 def meta(source, cle, attribut="name"):
     motif = (
         rf"<meta\b(?=[^>]*\b{attribut}\s*=\s*['\"]{re.escape(cle)}['\"])[^>]*"
-        rf"\bcontent\s*=\s*['\"]([^'\"]*)['\"][^>]*>"
+        rf"\bcontent\s*=\s*(['\"])(.*?)\1[^>]*>"
     )
     resultat = re.search(motif, source, re.I | re.S)
     if resultat:
-        return html.unescape(resultat.group(1))
-    motif_inverse = (
-        rf"<meta\b(?=[^>]*\b{attribut}\s*=\s*['\"]{re.escape(cle)}['\"])[^>]*"
-        rf"\bcontent\s*=\s*['\"]([^'\"]*)['\"][^>]*>"
-    )
-    return html.unescape(resultat.group(1)) if (resultat := re.search(motif_inverse, source, re.I | re.S)) else ""
+        return html.unescape(resultat.group(2))
+    return ""
 
 
 def url_image_page(source):
@@ -90,7 +111,9 @@ def donnees_fil(url_page, pages):
         fichier_parent = pages.get(url_parent)
         if not fichier_parent:
             continue
-        titre_parent = texte_balise(fichier_parent.read_text(encoding="utf-8"), "h1")
+        titre_parent = LIBELLES_FILS.get(url_parent) or texte_balise(
+            fichier_parent.read_text(encoding="utf-8"), "h1"
+        )
         if titre_parent:
             elements.append({"nom": titre_parent, "url": BASE + url_parent})
     fichier = pages[url_page]
@@ -113,7 +136,173 @@ def noeud_fil(elements):
     return {"@type": "BreadcrumbList", "itemListElement": parties}
 
 
-def assembler_jsonld(source, url_page, elements):
+def texte_sans_html(source):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", " ", source))).strip()
+
+
+def noeud_faq(source):
+    section = re.search(
+        r'<h2\b(?=[^>]*\bid\s*=\s*["\']faq["\'])[^>]*>\s*Questions fréquentes\s*</h2>'
+        r"(.*?)(?=<h2\b|</article\s*>)",
+        source, re.I | re.S,
+    )
+    if not section:
+        return None
+    questions = []
+    for resultat in re.finditer(
+        r"<details\b[^>]*>\s*<summary\b[^>]*>(.*?)</summary>(.*?)</details\s*>",
+        section.group(1), re.I | re.S,
+    ):
+        question = texte_sans_html(resultat.group(1))
+        reponse = texte_sans_html(resultat.group(2))
+        if question and reponse:
+            questions.append({
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": reponse},
+            })
+    if not questions:
+        return None
+    return {"@type": "FAQPage", "mainEntity": questions}
+
+
+def noeud_liste_actualites(source):
+    elements = []
+    for resultat in re.finditer(
+        r"<a\b(?=[^>]*\bclass\s*=\s*['\"][^'\"]*\bnh-item\b[^'\"]*['\"])([^>]*)>"
+        r"(.*?)</a\s*>",
+        source, re.I | re.S,
+    ):
+        attributs = resultat.group(1)
+        url = re.search(r"\bhref\s*=\s*(['\"])(.*?)\1", attributs, re.I | re.S)
+        titre = re.search(r"<h3\b[^>]*>(.*?)</h3\s*>", resultat.group(2), re.I | re.S)
+        if not url or not titre or not url.group(2).startswith("/actualites/"):
+            continue
+        elements.append({
+            "@type": "ListItem",
+            "position": len(elements) + 1,
+            "name": texte_sans_html(titre.group(1)),
+            "url": BASE + html.unescape(url.group(2)),
+        })
+    if not elements or len({element["url"] for element in elements}) != len(elements):
+        raise ValueError("La liste d’actualités visible est absente ou contient des doublons.")
+    return {
+        "@type": "ItemList",
+        "@id": BASE + "/actualites/#liste-actualites",
+        "name": "Dernières actualités de cybersécurité",
+        "itemListElement": elements,
+    }
+
+
+def noeud_liste_comparatifs(source, url_page, pages):
+    liens = []
+    prefixe = url_page
+    for resultat in re.finditer(r"<a\b[^>]*>", source, re.I | re.S):
+        href = re.search(r"\bhref\s*=\s*(['\"])(.*?)\1", resultat.group(0), re.I | re.S)
+        if not href:
+            continue
+        url_cible = html.unescape(href.group(2)).split("#", 1)[0]
+        if not url_cible.startswith(prefixe):
+            continue
+        restant = url_cible[len(prefixe):].strip("/")
+        if not restant or "/" in restant or url_cible not in pages or url_cible in liens:
+            continue
+        liens.append(url_cible)
+    if not liens:
+        raise ValueError(f"Aucune offre visible dans la liste {url_page}.")
+    elements = []
+    for position, url_cible in enumerate(liens, 1):
+        contenu = pages[url_cible].read_text(encoding="utf-8")
+        nom = texte_balise(contenu, "h1")
+        if not nom:
+            raise ValueError(f"Titre H1 absent pour l’offre {url_cible}.")
+        elements.append({
+            "@type": "ListItem",
+            "position": position,
+            "name": nom,
+            "url": BASE + url_cible,
+        })
+    return {
+        "@type": "ItemList",
+        "name": texte_balise(source, "h1"),
+        "numberOfItems": len(elements),
+        "itemListOrder": "https://schema.org/ItemListOrderUnordered",
+        "itemListElement": elements,
+    }
+
+
+def noeud_lexique(source):
+    termes = []
+    for liste in re.findall(
+        r"<dl\b(?=[^>]*\bclass\s*=\s*['\"][^'\"]*\blex\b[^'\"]*['\"])[^>]*>(.*?)</dl\s*>",
+        source, re.I | re.S,
+    ):
+        for resultat in re.finditer(
+            r"<dt\b[^>]*>(.*?)</dt\s*>\s*<dd\b[^>]*>(.*?)</dd\s*>",
+            liste, re.I | re.S,
+        ):
+            nom = texte_sans_html(resultat.group(1))
+            description_html = re.split(r"<a\b", resultat.group(2), maxsplit=1, flags=re.I)[0]
+            description = texte_sans_html(description_html)
+            if not nom or not description:
+                raise ValueError("Terme ou définition vide dans le lexique.")
+            terme = {"@type": "DefinedTerm", "name": nom, "description": description}
+            lien = re.search(r"<a\b[^>]*\bhref\s*=\s*(['\"])(.*?)\1", resultat.group(2), re.I | re.S)
+            if lien:
+                url = html.unescape(lien.group(2))
+                if url.startswith("/"):
+                    terme["url"] = BASE + url
+                elif url.startswith(BASE + "/"):
+                    terme["url"] = url
+            termes.append(terme)
+    if not termes:
+        raise ValueError("Aucun terme défini dans la page du lexique.")
+    return {
+        "@type": "DefinedTermSet",
+        "name": "Lexique cybersécurité CyberBalise",
+        "url": BASE + "/lexique/",
+        "hasDefinedTerm": termes,
+    }
+
+
+def noeud_produit(source, url_page):
+    nom = texte_balise(source, "h1")
+    if not nom:
+        raise ValueError(f"Titre produit absent : {url_page}")
+    produit = {
+        "@type": "Product",
+        "@id": BASE + url_page + "#product",
+        "name": nom,
+        "description": meta(source, "description"),
+    }
+    cta = re.search(
+        r"<a\b(?=[^>]*\bclass\s*=\s*['\"][^'\"]*\bprovider-cta\b[^'\"]*['\"])[^>]*>",
+        source, re.I | re.S,
+    )
+    if not cta:
+        article = re.search(
+            r"<article\b(?=[^>]*\bclass\s*=\s*['\"][^'\"]*\bpage\b[^'\"]*['\"])[^>]*>"
+            r"(.*?)</article\s*>",
+            source, re.I | re.S,
+        )
+        contenu = article.group(1) if article else ""
+        for lien in re.finditer(r"<a\b[^>]*>", contenu, re.I | re.S):
+            relation = re.search(
+                r"\brel\s*=\s*(['\"])(.*?)\1", lien.group(0), re.I | re.S
+            )
+            if relation and "sponsored" in html.unescape(relation.group(2)).split():
+                cta = lien
+                break
+    if cta:
+        url = re.search(r"\bhref\s*=\s*(['\"])(.*?)\1", cta.group(0), re.I | re.S)
+        if url:
+            adresse = html.unescape(url.group(2))
+            if adresse.startswith("https://"):
+                produit["offers"] = {"@type": "Offer", "url": adresse}
+    return produit
+
+
+def assembler_jsonld(source, url_page, elements, pages):
     blocs = list(re.finditer(
         r"<script\b(?=[^>]*type\s*=\s*['\"]application/ld\+json['\"])[^>]*>(.*?)</script\s*>",
         source, re.I | re.S
@@ -140,6 +329,9 @@ def assembler_jsonld(source, url_page, elements):
         types = noeud.get("@type", [])
         if isinstance(types, str):
             types = [types]
+        description = meta(source, "description")
+        if description and any(type_schema in types for type_schema in ("Article", "WebPage")):
+            noeud["description"] = description
         if "Article" in types:
             noeud["author"] = {
                 "@type": "Organization",
@@ -190,7 +382,67 @@ def assembler_jsonld(source, url_page, elements):
                 "url": BASE + url_page,
                 "name": elements[-1]["nom"],
                 "inLanguage": "fr-FR",
+                "description": meta(source, "description"),
             })
+
+    noms_types = {
+        type_schema
+        for noeud in noeuds if isinstance(noeud, dict)
+        for type_schema in ([noeud.get("@type")] if isinstance(noeud.get("@type"), str)
+                            else noeud.get("@type", []))
+    }
+    if "FAQPage" not in noms_types:
+        faq = noeud_faq(source)
+        if faq:
+            noeuds.append(faq)
+    if url_page == "/actualites/" and "ItemList" not in noms_types:
+        noeuds.append(noeud_liste_actualites(source))
+    if url_page in OUTILS_WEB and "WebApplication" not in noms_types:
+        titre = texte_balise(source, "h1")
+        noeuds.append({
+            "@type": "WebApplication",
+            "@id": BASE + url_page + "#application",
+            "name": titre,
+            "url": BASE + url_page,
+            "description": meta(source, "description"),
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "fr-FR",
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+            "provider": {"@id": BASE + "/#organization"},
+        })
+    if url_page in RUBRIQUES_COMPARATIFS and "ItemList" not in noms_types:
+        noeuds.append(noeud_liste_comparatifs(source, url_page, pages))
+    if url_page == "/lexique/" and "DefinedTermSet" not in noms_types:
+        noeuds.append(noeud_lexique(source))
+    if url_page.startswith("/offres/") and len(url_page.strip("/").split("/")) >= 3:
+        produit = noeud_produit(source, url_page)
+        produit_existant = next(
+            (noeud for noeud in noeuds
+             if isinstance(noeud, dict) and noeud.get("@type") == "Product"),
+            None,
+        )
+        if produit_existant is None:
+            noeuds.append(produit)
+        elif "offers" not in produit_existant and "offers" in produit:
+            produit_existant["offers"] = produit["offers"]
+    if url_page == "/contact/" and "ContactPage" not in noms_types:
+        noeuds.append({
+            "@type": "ContactPage",
+            "@id": BASE + url_page + "#contact",
+            "url": BASE + url_page,
+            "name": texte_balise(source, "h1"),
+            "inLanguage": "fr-FR",
+        })
+    if url_page == "/a-propos/" and "AboutPage" not in noms_types:
+        noeuds.append({
+            "@type": "AboutPage",
+            "@id": BASE + url_page + "#about",
+            "url": BASE + url_page,
+            "name": texte_balise(source, "h1"),
+            "inLanguage": "fr-FR",
+        })
 
     bloc_final = (
         '<script type="application/ld+json">'
@@ -215,7 +467,7 @@ def assembler_jsonld(source, url_page, elements):
 def actualiser_page(url_page, fichier, pages):
     source = fichier.read_text(encoding="utf-8")
     titre_og = texte_balise(source, "title") or meta(source, "og:title", "property")
-    description_og = meta(source, "og:description", "property") or meta(source, "description")
+    description_og = meta(source, "description") or meta(source, "og:description", "property")
     image = url_image_page(source)
 
     for cle, valeur, attribut in (
@@ -244,7 +496,7 @@ def actualiser_page(url_page, fichier, pages):
                 raise ValueError(f"Canonical absente : {url_page}")
             source = source[:emplacement.end()] + "\n" + balise + source[emplacement.end():]
 
-    if url_page.startswith(("/actualites/", "/particuliers/", "/pro/", "/offres/")):
+    if url_page.startswith(("/actualites/", "/particuliers/", "/pro/", "/offres/", "/guides/", "/lexique/")):
         if not re.search(r"<meta\b[^>]*\bname\s*=\s*['\"]author['\"]", source, re.I):
             source = re.sub(
                 r"</head\s*>",
@@ -258,6 +510,30 @@ def actualiser_page(url_page, fichier, pages):
             f'<link rel="stylesheet" href="{CSS_FIL}">\n</head>',
             source, count=1, flags=re.I,
         )
+    if URL_FLUX not in source:
+        source = re.sub(
+            r"</head\s*>",
+            '<link rel="alternate" type="application/rss+xml" '
+            'title="CyberBalise — Actualités" href="https://cyberbalise.fr/feed.xml">\n</head>',
+            source, count=1, flags=re.I,
+        )
+
+    footer = re.search(r"<footer\b[^>]*>.*?</footer\s*>", source, re.I | re.S)
+    if footer and "/feed.xml" not in footer.group(0):
+        liste = re.search(r"</ul\s*>", footer.group(0), re.I)
+        if liste:
+            contenu_pied = footer.group(0)
+            contenu_pied = (
+                contenu_pied[:liste.start()]
+                + '<li><a href="/feed.xml">Flux RSS des actualités</a></li>'
+                + contenu_pied[liste.start():]
+            )
+        else:
+            contenu_pied = footer.group(0).replace(
+                "</footer>",
+                '<a href="/feed.xml">Flux RSS des actualités</a></footer>',
+            )
+        source = source[:footer.start()] + contenu_pied + source[footer.end():]
 
     if url_page != "/":
         elements = donnees_fil(url_page, pages)
@@ -281,7 +557,9 @@ def actualiser_page(url_page, fichier, pages):
                     raise ValueError(f"Balise main absente : {url_page}")
                 source = source[:ouverture_main.end()] + "\n" + fil + source[ouverture_main.end():]
 
-    source = assembler_jsonld(source, url_page, donnees_fil(url_page, pages) if url_page != "/" else [])
+    source = assembler_jsonld(
+        source, url_page, donnees_fil(url_page, pages) if url_page != "/" else [], pages
+    )
     return source
 
 

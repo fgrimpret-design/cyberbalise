@@ -12,12 +12,12 @@ RACINE = Path(__file__).resolve().parent.parent
 BASE = "https://cyberbalise.fr"
 TITRES = {
     "/": "CyberBalise : guides, comparatifs et fiches réflexes cyber",
-    "/particuliers/": "Cybersécurité : guides et fiches réflexes pour particuliers",
+    "/particuliers/": "Guides cybersécurité pour particuliers : fiches réflexes",
     "/pro/": "Cybersécurité en entreprise : guides pour TPE et PME",
     "/lexique/": "Lexique cybersécurité : les termes expliqués simplement",
     "/outils/": "Outils cyber gratuits : quiz, checklist, détecteur d'arnaque",
     "/actualites/": "Actualités cybersécurité et vie privée : nos décryptages",
-    "/offres/": "Comparatifs cybersécurité 2026 : VPN, antivirus et cloud",
+    "/offres/": "Comparatif cybersécurité 2026 : VPN, antivirus, sauvegardes",
     "/offres/sauvegardes-cloud/": "Comparatif sauvegardes cloud 2026 : prix et limites",
     "/offres/vpn/nordvpn/": "Avis NordVPN 2026 : prix, fonctionnalités et limites",
     "/offres/vpn/surfshark/": "Avis Surfshark 2026 : prix, vitesses et limites",
@@ -66,6 +66,13 @@ TITRES = {
     "/actualites/kushner-iphone-espionnage/": "Le téléphone de Jared Kushner espionné ? Les faits",
     "/offres/antivirus/": "Comparatif antivirus : 5 offres dès 15,98 € la 1re année",
     "/offres/gestionnaires-mots-de-passe/": "Gestionnaires de mots de passe : comparatif des offres",
+    "/guides/": "Guides de cybersécurité et fiches pratiques — CyberBalise",
+    "/a-propos/": "À propos de CyberBalise : mission et méthode",
+    "/contact/": "Contacter CyberBalise : une question ou un signalement",
+    "/pro/fondamentaux/mfa-generalise/": "MFA généralisé en entreprise : protéger les accès",
+    "/pro/metiers/e-commercants/": "Cybersécurité pour e-commerçants : guide pratique",
+    "/pro/metiers/": "Cybersécurité par métier : conseils pour TPE et PME",
+    "/transparence-affiliation/": "Transparence et affiliation : notre modèle économique",
 }
 
 
