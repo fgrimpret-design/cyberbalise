@@ -30,6 +30,9 @@ function store_upload(array $file, string $dir): array {
     while (is_file("$dir/$name")) $name = "$base-" . $i++ . ".$ext";
     if (!move_uploaded_file($file['tmp_name'], "$dir/$name")) throw new RuntimeException('Enregistrement impossible (permissions du dossier uploads).');
     @chmod("$dir/$name", 0644);
+    if (in_array($ext, ['jpg', 'jpeg', 'png'], true) && function_exists('creer_webp_locale')) {
+        creer_webp_locale("$dir/$name");
+    }
     log_action('Média ajouté', $name, human_size((int)$file['size']));
     return ['name' => $name, 'url' => '/' . MEDIA_DIR . '/' . $name];
 }

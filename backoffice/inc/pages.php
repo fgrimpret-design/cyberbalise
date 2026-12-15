@@ -143,6 +143,197 @@ function fr_month_year(?int $ts = null): string {
     return $m[(int)date('n', $ts) - 1] . ' ' . date('Y', $ts);
 }
 
+function remplacer_meta_page(string $src, string $cle, string $valeur, string $attribut = 'name'): string {
+    $valeur = htmlspecialchars($valeur, ENT_QUOTES, 'UTF-8');
+    $motif = '~<meta\b(?=[^>]*\b' . preg_quote($attribut, '~') . '\s*=\s*["\']' . preg_quote($cle, '~') . '["\'])[^\>]*>~is';
+    $balise = '<meta ' . $attribut . '="' . htmlspecialchars($cle, ENT_QUOTES, 'UTF-8') . '" content="' . $valeur . '">';
+    if (preg_match($motif, $src)) return preg_replace($motif, $balise, $src, 1);
+    return preg_replace('~</head\s*>~is', $balise . "\n</head>", $src, 1);
+}
+
+function creer_webp_locale(string $cheminSource): ?string {
+    if (!function_exists('imagecreatefromjpeg') || !function_exists('imagecreatefrompng') || !function_exists('imagewebp')) return null;
+    $source = realpath($cheminSource);
+    if ($source === false || !is_file($source)) return null;
+    $extension = strtolower(pathinfo($source, PATHINFO_EXTENSION));
+    if (!in_array($extension, ['jpg', 'jpeg', 'png'], true)) return null;
+    $destination = preg_replace('/\.(?:jpe?g|png)$/i', '.webp', $source);
+    if (!is_string($destination)) return null;
+    if (is_file($destination) && filemtime($destination) >= filemtime($source)) return $destination;
+    $image = $extension === 'png' ? @imagecreatefrompng($source) : @imagecreatefromjpeg($source);
+    if (!$image) return null;
+    if (function_exists('imagepalettetotruecolor')) imagepalettetotruecolor($image);
+    imagealphablending($image, false);
+    imagesavealpha($image, true);
+    $ok = @imagewebp($image, $destination, 80);
+    imagedestroy($image);
+    if (!$ok) return null;
+    @chmod($destination, 0644);
+    return $destination;
+}
+
+function ajouter_variantes_images(string $src): string {
+    if (!preg_match_all('~<img\b[^>]*>~is', $src, $balises, PREG_OFFSET_CAPTURE)) return $src;
+    $remplacements = [];
+    foreach (array_reverse($balises[0]) as $correspondance) {
+        $debut = $correspondance[1];
+        $balise = $correspondance[0];
+        $avant = substr($src, 0, $debut);
+        $debutPicture = strrpos($avant, '<picture');
+        $finPicture = strrpos($avant, '</picture');
+        if ($debutPicture !== false && ($finPicture === false || $debutPicture > $finPicture)) continue;
+        if (preg_match('~\bsrcset\s*=~is', $balise) || !preg_match('~\bsrc\s*=\s*["\']([^"\']+)["\']~is', $balise, $source)) continue;
+        $adresse = html_entity_decode($source[1], ENT_QUOTES, 'UTF-8');
+        if (!preg_match('~^/(?:assets/img|uploads)/.+\.(?:jpe?g|png)$~i', $adresse)) continue;
+        $cheminLocal = preg_split('/[?#]/', $adresse)[0];
+        $cheminSource = realpath(SITE_ROOT . '/' . ltrim($cheminLocal, '/'));
+        $webp = $cheminSource ? creer_webp_locale($cheminSource) : null;
+        if (!$webp) continue;
+        $adresseWebp = preg_replace('/\.(?:jpe?g|png)$/i', '.webp', $adresse);
+        if (!is_string($adresseWebp)) continue;
+        $taille = @getimagesize($cheminSource);
+        if ($taille && !preg_match('~\b(?:width|height)\s*=~is', $balise)) {
+            $balise = str_replace('>', ' width="' . (int)$taille[0] . '" height="' . (int)$taille[1] . '">', $balise, 1);
+        }
+        $remplacement = '<picture class="seo-picture"><source srcset="' . htmlspecialchars($adresseWebp, ENT_QUOTES, 'UTF-8') . '" type="image/webp">' . $balise . '</picture>';
+        $remplacements[] = [$debut, strlen($correspondance[0]), $remplacement];
+    }
+    foreach ($remplacements as [$debut, $longueur, $remplacement]) {
+        $src = substr($src, 0, $debut) . $remplacement . substr($src, $debut + $longueur);
+    }
+    return $src;
+}
+
+/** Enrichit automatiquement chaque page publiée ou en brouillon lors de son écriture. */
+function finaliser_seo_page(string $f, string $src, bool $publiee = false): string {
+    $url = rtrim(cfg('site_url'), '/') . page_url_path($f);
+    $titre = page_title($src);
+    $description = page_desc($src);
+    $titreCourt = preg_replace('/\s+—\s+' . preg_quote(cfg('site_name'), '/') . '$/u', '', $titre);
+    $titreCourt = is_string($titreCourt) ? $titreCourt : $titre;
+    $estArticle = str_starts_with($f, 'actualites/') && $f !== 'actualites/index.html';
+
+    if (!preg_match('~<link\b[^>]*\brel\s*=\s*["\']canonical["\'][^>]*>~is', $src)) {
+        $src = preg_replace('~</head\s*>~is', '<link rel="canonical" href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">' . "\n</head>", $src, 1);
+    }
+    $src = remplacer_meta_page($src, 'description', $description);
+    $src = remplacer_meta_page($src, 'author', 'La Rédaction CyberBalise');
+    $src = remplacer_meta_page($src, 'og:title', $titreCourt, 'property');
+    $src = remplacer_meta_page($src, 'og:description', $description, 'property');
+    $src = remplacer_meta_page($src, 'og:url', $url, 'property');
+    $src = remplacer_meta_page($src, 'og:type', $estArticle ? 'article' : 'website', 'property');
+    $src = remplacer_meta_page($src, 'og:site_name', cfg('site_name'), 'property');
+    $src = remplacer_meta_page($src, 'og:locale', 'fr_FR', 'property');
+    $src = remplacer_meta_page($src, 'twitter:card', 'summary_large_image');
+    $src = remplacer_meta_page($src, 'twitter:title', $titreCourt);
+    $src = remplacer_meta_page($src, 'twitter:description', $description);
+
+    $image = rtrim(cfg('site_url'), '/') . '/assets/img/og-default-cyberbalise.jpg';
+    if (preg_match('~<img\b[^>]*\bsrc\s*=\s*["\']([^"\']+)["\']~is', $src, $trouvee)) {
+        $candidate = html_entity_decode($trouvee[1], ENT_QUOTES, 'UTF-8');
+        if (!preg_match('~(?:logo|social-|icone|icon-)~i', $candidate) && preg_match('~\.(?:jpe?g|png|webp)$~i', $candidate)) {
+            $image = str_starts_with($candidate, 'http') ? $candidate : rtrim(cfg('site_url'), '/') . '/' . ltrim($candidate, '/');
+        }
+    }
+    $src = remplacer_meta_page($src, 'og:image', $image, 'property');
+    $src = remplacer_meta_page($src, 'twitter:image', $image);
+
+    if (!str_contains($src, 'application/rss+xml')) {
+        $src = preg_replace('~</head\s*>~is', '<link rel="alternate" type="application/rss+xml" title="CyberBalise — Actualités" href="' . rtrim(cfg('site_url'), '/') . '/feed.xml">' . "\n</head>", $src, 1);
+    }
+
+    $datePublication = null;
+    if ($estArticle && preg_match('~<meta\b[^>]*\bproperty\s*=\s*["\']article:published_time["\'][^>]*\bcontent\s*=\s*["\'](\d{4}-\d{2}-\d{2})["\']~is', $src, $dateTrouvee)) {
+        $datePublication = $dateTrouvee[1];
+    } elseif ($estArticle && $publiee) {
+        $datePublication = date('Y-m-d');
+        $src = remplacer_meta_page($src, 'article:published_time', $datePublication, 'property');
+    }
+    if ($estArticle && $datePublication) {
+        $src = remplacer_meta_page($src, 'article:modified_time', $datePublication, 'property');
+    }
+
+    $src = ajouter_variantes_images($src);
+
+    if ($f !== 'index.html') {
+        $elements = [['nom' => 'Accueil', 'url' => rtrim(cfg('site_url'), '/') . '/']];
+        $segments = explode('/', $f);
+        array_pop($segments);
+        array_pop($segments);
+        $acc = '';
+        foreach ($segments as $segment) {
+            $acc .= $segment . '/';
+            $parent = $acc . 'index.html';
+            if (is_file(site_path($parent)) || is_file(draft_path($parent))) {
+                $sourceParent = is_file(site_path($parent)) ? (string)file_get_contents(site_path($parent)) : (string)file_get_contents(draft_path($parent));
+                $elements[] = ['nom' => page_h1($sourceParent) ?: $segment, 'url' => rtrim(cfg('site_url'), '/') . '/' . $acc];
+            }
+        }
+        $elements[] = ['nom' => $titre ?: $f];
+        $htmlFil = [];
+        foreach ($elements as $element) {
+            $htmlFil[] = isset($element['url'])
+                ? '<li><a href="' . htmlspecialchars($element['url'], ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($element['nom'], ENT_QUOTES, 'UTF-8') . '</a></li>'
+                : '<li aria-current="page">' . htmlspecialchars($element['nom'], ENT_QUOTES, 'UTF-8') . '</li>';
+        }
+        $fil = '<nav class="seo-breadcrumb" aria-label="Fil d’Ariane"><ol>' . implode('', $htmlFil) . '</ol></nav>';
+        if (preg_match('~<nav\b[^>]*class\s*=\s*["\'][^"\']*\bseo-breadcrumb\b[^"\']*["\'][^>]*>.*?</nav\s*>~is', $src)) {
+            $src = preg_replace('~<nav\b[^>]*class\s*=\s*["\'][^"\']*\bseo-breadcrumb\b[^"\']*["\'][^>]*>.*?</nav\s*>~is', $fil, $src, 1);
+        } elseif (preg_match('~<main\b[^>]*>~is', $src, $main, PREG_OFFSET_CAPTURE)) {
+            $position = $main[0][1] + strlen($main[0][0]);
+            $src = substr($src, 0, $position) . "\n" . $fil . substr($src, $position);
+        }
+
+        $typesSchemas = [];
+        if (preg_match_all('~<script\b[^>]*type\s*=\s*["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>~is', $src, $blocs)) {
+            foreach ($blocs[1] as $bloc) {
+                $donnees = json_decode(trim($bloc), true);
+                if (!is_array($donnees)) continue;
+                foreach ($donnees['@graph'] ?? [$donnees] as $noeud) {
+                    if (is_array($noeud) && isset($noeud['@type']) && is_string($noeud['@type'])) $typesSchemas[] = $noeud['@type'];
+                }
+            }
+        }
+        $graph = [];
+        if (!in_array('BreadcrumbList', $typesSchemas, true)) {
+            $liste = [];
+            foreach ($elements as $position => $element) {
+                $item = ['@type' => 'ListItem', 'position' => $position + 1, 'name' => $element['nom']];
+                if (isset($element['url'])) $item['item'] = $element['url'];
+                $liste[] = $item;
+            }
+            $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => $liste];
+        }
+        if ($estArticle && $publiee && $datePublication && !in_array('Article', $typesSchemas, true)) {
+            $graph[] = [
+                '@type' => 'Article', 'headline' => $titreCourt, 'description' => $description,
+                'mainEntityOfPage' => $url, 'datePublished' => $datePublication, 'dateModified' => $datePublication,
+                'inLanguage' => 'fr-FR',
+                'author' => ['@type' => 'Organization', 'name' => 'La Rédaction CyberBalise', 'url' => rtrim(cfg('site_url'), '/') . '/a-propos/'],
+                'publisher' => ['@type' => 'Organization', 'name' => cfg('site_name'), 'url' => rtrim(cfg('site_url'), '/') . '/'],
+                'image' => [$image],
+            ];
+        }
+        if (str_starts_with($f, 'outils/') && !in_array('WebApplication', $typesSchemas, true)) {
+            $graph[] = ['@type' => 'WebApplication', 'name' => $titreCourt, 'url' => $url, 'inLanguage' => 'fr-FR', 'applicationCategory' => 'SecurityApplication'];
+        }
+        if ($graph) {
+            $json = json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            if ($json !== false) $src = preg_replace('~</head\s*>~is', '<script type="application/ld+json">' . $json . '</script>' . "\n</head>", $src, 1);
+        }
+    }
+
+    if (preg_match('~<div\b[^>]*\bclass\s*=\s*["\'][^"\']*\bmeta\b[^"\']*["\'][^>]*>(.*?)</div\s*>~is', $src, $metaBloc)) {
+        if (!str_contains($metaBloc[1], 'La Rédaction CyberBalise')) {
+            $signature = '<span class="author">Par <a href="/a-propos/">La Rédaction CyberBalise</a></span>';
+            $src = preg_replace('~(<div\b[^>]*\bclass\s*=\s*["\'][^"\']*\bmeta\b[^"\']*["\'][^>]*>)~is', '$1' . $signature, $src, 1);
+        } elseif (!str_contains($metaBloc[1], 'href="/a-propos/"')) {
+            $src = preg_replace('~La Rédaction CyberBalise~u', '<a href="/a-propos/">La Rédaction CyberBalise</a>', $src, 1);
+        }
+    }
+    return $src;
+}
+
 /** Zone modifiable en mode visuel : entre les repères CB-CONTENU, sans script. */
 function split_content(string $src): ?array {
     $a = strpos($src, CB_MARK_START);
@@ -196,6 +387,8 @@ function ensure_dir(string $file): void {
 }
 /** Écrit la page à son emplacement actuel (ou en ligne si $where = 'site', hors ligne si 'brouillon'). */
 function write_page(string $f, string $src, string $reason, ?string $where = null, bool $version = true): void {
+    $publiee = $where === 'site' || ($where === null && !is_draft($f));
+    $src = finaliser_seo_page($f, $src, $publiee);
     $p = $where === 'site' ? site_path($f) : ($where === 'brouillon' ? draft_path($f) : page_path($f));
     if ($version && is_file($p)) save_version($f, $reason);
     ensure_dir($p);
