@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="titre description">
+  <title id="titre">Du réseau au rayon frigorifique</title>
+  <desc id="description">Un schéma montre le lien entre un accès à distance, un contrôleur de froid et une installation frigorifique, avec une alerte de température indépendante.</desc>
+  <rect width="1000" height="540" rx="28" fill="#edf3f7"/>
+  <text x="54" y="65" fill="#0f2438" font-family="Arial,sans-serif" font-size="29" font-weight="700">Quand une commande numérique touche le réel</text>
+  <text x="54" y="102" fill="#4d6377" font-family="Arial,sans-serif" font-size="20">Schéma pédagogique simplifié d’une installation frigorifique</text>
+  <path d="M288 257h64m240 0h64" fill="none" stroke="#e4572e" stroke-width="8" stroke-linecap="round"/>
+  <path d="m335 244 17 13-17 13m304-26 17 13-17 13" fill="none" stroke="#e4572e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="54" y="152" width="234" height="211" rx="20" fill="#fff" stroke="#cbdbe5" stroke-width="3"/>
+  <rect x="109" y="182" width="124" height="83" rx="8" fill="#16344e"/>
+  <path d="M105 279h132l-11 13H116z" fill="#7193a5"/>
+  <path d="M147 223h48m-24-24v48" stroke="#7ed2dc" stroke-width="5" stroke-linecap="round"/>
+  <text x="171" y="329" text-anchor="middle" fill="#0f2438" font-family="Arial,sans-serif" font-size="21" font-weight="700">Accès à distance</text>
+  <rect x="352" y="152" width="240" height="211" rx="20" fill="#fff" stroke="#cbdbe5" stroke-width="3"/>
+  <rect x="421" y="183" width="102" height="105" rx="12" fill="#0f6b76"/>
+  <rect x="436" y="199" width="72" height="38" rx="4" fill="#c6edf0"/>
+  <circle cx="449" cy="264" r="6" fill="#fff"/><circle cx="472" cy="264" r="6" fill="#fff"/><circle cx="495" cy="264" r="6" fill="#fff"/>
+  <text x="472" y="329" text-anchor="middle" fill="#0f2438" font-family="Arial,sans-serif" font-size="21" font-weight="700">Contrôleur de froid</text>
+  <rect x="656" y="152" width="290" height="211" rx="20" fill="#fff" stroke="#cbdbe5" stroke-width="3"/>
+  <rect x="751" y="177" width="100" height="122" rx="8" fill="#16344e"/>
+  <rect x="762" y="188" width="78" height="48" rx="3" fill="#c8e4ed"/><rect x="762" y="244" width="78" height="44" rx="3" fill="#c8e4ed"/>
+  <path d="M801 198v28m-12-7 24-14m-24 0 24 14" stroke="#0f6b76" stroke-width="3"/>
+  <text x="801" y="329" text-anchor="middle" fill="#0f2438" font-family="Arial,sans-serif" font-size="21" font-weight="700">Meuble frigorifique</text>
+  <rect x="163" y="415" width="674" height="70" rx="16" fill="#d9eaed"/>
+  <path d="M215 432v25a11 11 0 1 0 12 0v-25a6 6 0 0 0-12 0z" fill="none" stroke="#0f6b76" stroke-width="4"/>
+  <path d="M221 440v29" stroke="#e4572e" stroke-width="4" stroke-linecap="round"/>
+  <text x="252" y="457" fill="#0b545c" font-family="Arial,sans-serif" font-size="21" font-weight="700">Une alarme indépendante aide à détecter une dérive.</text>
+</svg>
