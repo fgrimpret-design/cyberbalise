@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="titre description">
+  <title id="titre">Cyberattaque contre les systèmes de froid</title>
+  <desc id="description">Montage illustré : un rayon de surgelés sous une lumière bleue, un pictogramme de cadenas et une alerte de température rouge.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#051b31" stop-opacity=".96"/><stop offset=".58" stop-color="#062a43" stop-opacity=".84"/><stop offset="1" stop-color="#092b46" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="bande" x1="0" x2="1"><stop stop-color="#13b6c4"/><stop offset="1" stop-color="#68e0ea"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#ff6643" stop-opacity=".45"/><stop offset="1" stop-color="#e4572e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <image href="actualite-frigos-surgeles.jpg" width="1200" height="750" preserveAspectRatio="xMidYMid slice"/>
+  <rect width="1200" height="750" fill="url(#fond)"/>
+  <circle cx="914" cy="359" r="290" fill="url(#halo)"/>
+  <g fill="none" stroke="#60d9e2" stroke-width="2" opacity=".27">
+    <path d="M22 179h148l46-46h155M25 624h190l58-58h132M715 87h182l57 57h197M776 663h133l49-49h201"/>
+    <path d="M61 220h120l35 35h66M853 194h128l49-49h107M865 549h145l44 44h102"/>
+    <circle cx="172" cy="179" r="6"/><circle cx="372" cy="133" r="6"/><circle cx="273" cy="566" r="6"/><circle cx="897" cy="87" r="6"/><circle cx="958" cy="614" r="6"/>
+  </g>
+  <rect x="76" y="106" width="10" height="48" rx="5" fill="#40d5dc"/>
+  <text x="105" y="139" fill="#a5eef0" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3">DOSSIER SPÉCIAL</text>
+  <text x="76" y="276" fill="#fff" font-family="Arial,sans-serif" font-size="73" font-weight="800" letter-spacing="-2">CYBERATTAQUE</text>
+  <text x="78" y="354" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="700">LES FRIGOS</text>
+  <text x="78" y="422" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="700">SOUS PRESSION</text>
+  <rect x="80" y="462" width="414" height="5" rx="3" fill="url(#bande)"/>
+  <text x="80" y="514" fill="#c6e2eb" font-family="Arial,sans-serif" font-size="25">Quand le numérique frappe le réel</text>
+  <g transform="translate(766 171)">
+    <rect x="27" y="87" width="268" height="290" rx="27" fill="#061a2b" fill-opacity=".92" stroke="#8fd3dd" stroke-width="4"/>
+    <rect x="46" y="107" width="230" height="123" rx="10" fill="#133c52" stroke="#55869b" stroke-width="2"/>
+    <path d="M160 136v66m-29-49 58 33m-58 0 58-33" stroke="#9de7ef" stroke-width="6" stroke-linecap="round"/>
+    <path d="M47 246h228" stroke="#55869b" stroke-width="3"/>
+    <rect x="63" y="267" width="103" height="76" rx="8" fill="#0b283b" stroke="#55869b" stroke-width="2"/>
+    <text x="115" y="316" text-anchor="middle" fill="#6fe0e5" font-family="Arial,sans-serif" font-size="24" font-weight="700">FROID</text>
+    <circle cx="257" cy="299" r="103" fill="#e4572e" stroke="#ffd3c2" stroke-width="5"/>
+    <path d="M257 239v76" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="257" cy="341" r="9" fill="#fff"/>
+  </g>
+  <text x="80" y="683" fill="#a9c5d1" font-family="Arial,sans-serif" font-size="19" letter-spacing="1">ILLUSTRATION CYBERBALISE</text>
+</svg>
