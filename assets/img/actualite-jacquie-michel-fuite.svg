@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="titre description">
+  <title id="titre">Fuite revendiquée : données personnelles et vie privée</title>
+  <desc id="description">Un téléphone protégé par un cadenas, devant des fiches de données symboliques et un signal d’alerte.</desc>
+  <defs>
+    <linearGradient id="fond" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#081b32"/><stop offset="1" stop-color="#145060"/></linearGradient>
+    <linearGradient id="ecran" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#edf6f5"/><stop offset="1" stop-color="#b9d8d8"/></linearGradient>
+    <filter id="ombre" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#fond)"/>
+  <circle cx="953" cy="170" r="200" fill="#2f9e9d" opacity=".14"/>
+  <circle cx="114" cy="625" r="242" fill="#e75a37" opacity=".11"/>
+  <g fill="none" stroke="#9bd1cb" stroke-width="2" opacity=".18">
+    <path d="M0 150h360l80 80h760M0 480h300l70-70h830M725 0v90l80 80v460"/>
+    <circle cx="360" cy="150" r="7"/><circle cx="300" cy="480" r="7"/><circle cx="805" cy="170" r="7"/>
+  </g>
+  <text x="75" y="106" fill="#98d3c9" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="3">CYBERBALISE · VIE PRIVÉE</text>
+  <text x="75" y="211" fill="#fff" font-family="Arial,sans-serif" font-size="59" font-weight="700">DONNÉES</text>
+  <text x="75" y="280" fill="#fff" font-family="Arial,sans-serif" font-size="59" font-weight="700">PERSONNELLES</text>
+  <rect x="75" y="319" width="375" height="10" rx="5" fill="#ec6c48"/>
+  <text x="75" y="392" fill="#e7f2f1" font-family="Arial,sans-serif" font-size="31" font-weight="700">UNE FUITE REVENDIQUÉE</text>
+  <text x="75" y="445" fill="#c1dad8" font-family="Arial,sans-serif" font-size="24">Les faits, les incertitudes</text>
+  <text x="75" y="480" fill="#c1dad8" font-family="Arial,sans-serif" font-size="24">et les réflexes pour se protéger</text>
+  <ellipse cx="872" cy="545" rx="245" ry="38" fill="#000" opacity=".32" filter="url(#ombre)"/>
+  <g transform="translate(747 110) rotate(7 127 202)">
+    <rect x="0" y="0" width="255" height="405" rx="36" fill="#14283b" stroke="#b3d2d1" stroke-width="5"/>
+    <rect x="14" y="15" width="227" height="374" rx="26" fill="url(#ecran)"/>
+    <rect x="87" y="26" width="80" height="8" rx="4" fill="#58757c"/>
+    <rect x="38" y="82" width="177" height="48" rx="9" fill="#fff" opacity=".8"/>
+    <circle cx="62" cy="106" r="11" fill="#61a6a2"/>
+    <rect x="82" y="98" width="103" height="6" rx="3" fill="#709a9a"/>
+    <rect x="82" y="111" width="75" height="6" rx="3" fill="#a5c1be"/>
+    <rect x="38" y="146" width="177" height="48" rx="9" fill="#fff" opacity=".8"/>
+    <circle cx="62" cy="170" r="11" fill="#e27a5d"/>
+    <rect x="82" y="162" width="103" height="6" rx="3" fill="#709a9a"/>
+    <rect x="82" y="175" width="75" height="6" rx="3" fill="#a5c1be"/>
+    <path d="M104 272v-17a24 24 0 0 1 48 0v17" fill="none" stroke="#164f59" stroke-width="9"/>
+    <rect x="91" y="269" width="74" height="65" rx="11" fill="#164f59"/>
+    <circle cx="128" cy="294" r="7" fill="#e8f4f2"/><path d="M128 300v12" stroke="#e8f4f2" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1004 356)">
+    <circle cx="60" cy="60" r="57" fill="#ee704c" stroke="#fff1e9" stroke-width="4"/>
+    <path d="M60 28v42" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="60" cy="89" r="6" fill="#fff"/>
+  </g>
+</svg>
