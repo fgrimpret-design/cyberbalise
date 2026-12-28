@@ -193,7 +193,7 @@ const addPartnerCards = panel => {
   });
 };
 
-const CB_CARD_ORDER = { 'panel-antivirus': ['Bitdefender', 'Surfshark', 'Panda', 'Malwarebytes', 'Intego', 'Norton', 'ESET', 'Kaspersky', 'CCleaner'] };
+const CB_CARD_ORDER = { 'panel-antivirus': ['Norton', 'ESET', 'Bitdefender', 'Surfshark', 'Panda', 'Malwarebytes', 'Intego', 'Kaspersky', 'CCleaner'] };
 
 const sortPanelCards = panel => {
   const order = CB_CARD_ORDER[panel.id];
