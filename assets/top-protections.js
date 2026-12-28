@@ -67,6 +67,66 @@ const CB_PARTNER_CARDS = [
     ]
   },
   {
+    panel: 'panel-antivirus',
+    url: 'https://www.awin1.com/cread.php?awinmid=132336&awinaffid=3123308&clickref=cyberbalise-infotech-norton&ued=https%3A%2F%2Finfotech26.fr%2Fcategorie-produit%2Fantivirus-et-securite%2Fnorton%2F',
+    label: 'Antivirus',
+    logo: '/assets/img/provider-logos/norton.png',
+    width: 128,
+    height: 29,
+    name: 'Norton',
+    feature: 'Sans renouvellement automatique',
+    features: [
+      'Dès 10,90 € la licence d’un an (1 appareil)',
+      'Norton 360 : VPN et gestionnaire de mots de passe',
+      'Jusqu’à 10 appareils · revendeur Infotech26'
+    ]
+  },
+  {
+    panel: 'panel-antivirus',
+    url: 'https://www.awin1.com/cread.php?awinmid=132336&awinaffid=3123308&clickref=cyberbalise-infotech-eset&ued=https%3A%2F%2Finfotech26.fr%2Fcategorie-produit%2Fantivirus-et-securite%2Feset%2F',
+    label: 'Antivirus',
+    logo: '/assets/img/provider-logos/eset.png',
+    width: 82,
+    height: 35,
+    name: 'ESET',
+    feature: 'Licence de 1 ou 2 ans',
+    features: [
+      'Dès 17,99 € (Essential)',
+      'Jusqu’à 20 appareils · Windows, macOS, Android et iOS',
+      'Sans renouvellement · revendeur Infotech26'
+    ]
+  },
+  {
+    panel: 'panel-antivirus',
+    url: 'https://www.awin1.com/cread.php?awinmid=132336&awinaffid=3123308&clickref=cyberbalise-infotech-kaspersky&ued=https%3A%2F%2Finfotech26.fr%2Fcategorie-produit%2Fantivirus-et-securite%2Fkaspersky%2F',
+    label: 'Antivirus',
+    logo: '/assets/img/provider-logos/kaspersky.png',
+    width: 128,
+    height: 24,
+    name: 'Kaspersky',
+    feature: 'Standard, Plus ou Premium',
+    features: [
+      'Dès 13,90 € · 1 ou 2 ans sans renouvellement',
+      'Revendeur Infotech26',
+      'Mises en garde officielles : lire notre fiche'
+    ]
+  },
+  {
+    panel: 'panel-antivirus',
+    url: 'https://ewwhk.com/g/vsfagei7ke7c685e2c994c1b220628/?subid=cyberbalise-cccleaner',
+    label: 'Nettoyage PC',
+    logo: '/assets/img/provider-logos/ccleaner.svg',
+    width: 120,
+    height: 35,
+    name: 'CCleaner',
+    feature: 'Ce n’est pas un antivirus',
+    features: [
+      'Version gratuite disponible',
+      'Professional : 29,95 € la 1re année, puis 44,95 €',
+      'Garantie de remboursement de 30 jours'
+    ]
+  },
+  {
     panel: 'panel-passwords',
     url: 'https://wbbsv.com/g/0m2otdnpmp7c685e2c99d35fce75bd/?ulp=https%3A%2F%2Fwww.lastpass.com%2Ffr%2Fproducts%2Fpremium-password-manager',
     param: '&subid=',
@@ -90,7 +150,7 @@ const addPartnerCards = panel => {
     if (!grid || [...grid.querySelectorAll('.best-seller-card')].some(card => card.href.startsWith(cfg.url))) return;
 
     const card = document.createElement('a');
-    card.href = cfg.url + cfg.param + cbPageSlug();
+    card.href = cfg.param ? cfg.url + cfg.param + cbPageSlug() : cfg.url;
     card.target = '_blank';
     card.rel = 'sponsored noopener';
     card.className = 'best-seller-card';
@@ -133,7 +193,7 @@ const addPartnerCards = panel => {
   });
 };
 
-const CB_CARD_ORDER = { 'panel-antivirus': ['Bitdefender', 'Surfshark', 'Panda', 'Malwarebytes', 'Intego'] };
+const CB_CARD_ORDER = { 'panel-antivirus': ['Bitdefender', 'Surfshark', 'Panda', 'Malwarebytes', 'Intego', 'Norton', 'ESET', 'Kaspersky', 'CCleaner'] };
 
 const sortPanelCards = panel => {
   const order = CB_CARD_ORDER[panel.id];
