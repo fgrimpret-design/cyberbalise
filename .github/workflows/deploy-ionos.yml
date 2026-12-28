@@ -30,6 +30,9 @@ jobs:
           npm install --no-save --no-audit --no-fund --ignore-scripts terser@5.51.2
           node scripts/minify-detecteur.mjs --en-place
 
+      - name: Versionner les scripts et styles (cache navigateur d'un an chez IONOS)
+        run: node scripts/versionner-ressources.mjs
+
       - name: Nettoyage des fichiers non destinés au site
         run: |
           rm -rf .git .github scripts tests node_modules package.json package-lock.json backoffice/data/brouillons domaines.csv \

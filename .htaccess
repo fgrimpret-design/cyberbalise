@@ -47,7 +47,8 @@ Options -Indexes
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
-# Scripts et styles partagés modifiables : revalidation fréquente (le ?v= n'est pas changé sur ~150 pages)
+# L'hébergeur sert les scripts avec un cache d'un an malgré la règle ci-dessous :
+# le déploiement change donc leur ?v= à chaque modification (scripts/versionner-ressources.mjs).
 <IfModule mod_headers.c>
   <FilesMatch "^(top-protections\.js|offres-landing\.js|offres-landing\.css)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
